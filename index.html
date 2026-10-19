@@ -1,422 +1,576 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html class="light" lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Superlight — 全面屏极简浏览器</title>
-  <meta name="description" content="Superlight Browser：Windows 上的全面屏极简浏览器。整窗是网页，悬浮球管一切；无扩展商店、无账号云同步、无信息流。" />
-  <meta name="theme-color" content="#e8f0ec" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Superlight — 整窗，都是网页</title>
+  <meta name="description" content="Superlight 浏览器：Windows 与 Android 双端无边框极简浏览器。没有标题栏，没有常驻工具栏，把整窗屏幕留给网页。">
+  <meta name="theme-color" content="#faf8ff">
+  <meta property="og:title" content="Superlight — 整窗，都是网页">
+  <meta property="og:description" content="Windows 与 Android 双端无边框极简浏览器。没有标题栏，没有常驻工具栏，把整窗屏幕留给网页。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/brand-logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#dae2fd",
+            "inverse-on-surface": "#eef0ff",
+            "primary-container": "#2563eb",
+            "secondary-fixed": "#acedff",
+            "background": "#faf8ff",
+            "on-tertiary-fixed-variant": "#38485d",
+            "on-error": "#ffffff",
+            "surface-dim": "#d2d9f4",
+            "outline": "#737686",
+            "surface-container-high": "#e2e7ff",
+            "on-primary": "#ffffff",
+            "on-surface": "#131b2e",
+            "secondary-fixed-dim": "#4cd7f6",
+            "surface-container-lowest": "#ffffff",
+            "secondary-container": "#57dffe",
+            "inverse-primary": "#b4c5ff",
+            "surface-variant": "#dae2fd",
+            "tertiary-fixed": "#d3e4fe",
+            "error-container": "#ffdad6",
+            "surface-bright": "#faf8ff",
+            "tertiary": "#46566c",
+            "primary-fixed": "#dbe1ff",
+            "on-primary-fixed-variant": "#003ea8",
+            "inverse-surface": "#283044",
+            "on-error-container": "#93000a",
+            "outline-variant": "#c3c6d7",
+            "tertiary-container": "#5e6e85",
+            "on-background": "#131b2e",
+            "primary-fixed-dim": "#b4c5ff",
+            "surface-tint": "#0053db",
+            "on-tertiary": "#ffffff",
+            "on-secondary-fixed": "#001f26",
+            "on-secondary-container": "#006172",
+            "error": "#ba1a1a",
+            "on-primary-container": "#eeefff",
+            "on-tertiary-fixed": "#0b1c30",
+            "on-secondary-fixed-variant": "#004e5c",
+            "on-primary-fixed": "#00174b",
+            "on-secondary": "#ffffff",
+            "surface": "#ffffff",
+            "surface-container": "#f8fafc",
+            "surface-container-low": "#f1f5f9",
+            "on-tertiary-container": "#e9f0ff",
+            "on-surface-variant": "#475569",
+            "secondary": "#0284c7",
+            "tertiary-fixed-dim": "#b7c8e1",
+            "primary": "#2563eb"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin-lg": "3rem",
+            "gutter-sm": "1rem",
+            "gutter-lg": "2rem",
+            "space-xl": "2.5rem",
+            "margin-sm": "1rem",
+            "margin": "2rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Outfit", "sans-serif"],
+            "label-md": ["Geist", "sans-serif"],
+            "body-sm": ["Geist", "sans-serif"],
+            "label-mono": ["Geist", "monospace"],
+            "headline-lg-mobile": ["Outfit", "sans-serif"],
+            "headline-sm": ["Outfit", "sans-serif"],
+            "label-lg": ["Geist", "sans-serif"],
+            "headline-md": ["Outfit", "sans-serif"],
+            "headline-xl": ["Outfit", "sans-serif"],
+            "body-md": ["Geist", "sans-serif"],
+            "headline-xl-mobile": ["Outfit", "sans-serif"],
+            "body-lg": ["Geist", "sans-serif"]
+          },
+          "fontSize": {
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.025em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-mono": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-xl": ["54px", { "lineHeight": "62px", "letterSpacing": "-0.03em", "fontWeight": "700" }],
+            "body-md": ["15px", { "lineHeight": "24px", "letterSpacing": "-0.005em", "fontWeight": "400" }],
+            "headline-xl-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["17px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "400" }]
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root {
-      --bg0: #e8f0ec;
-      --bg1: #f4f7f5;
-      --ink: #1c1e21;
-      --ink-dim: #5b6066;
-      --accent: #158457;
-      --accent-deep: #0f6a45;
-      --accent-fill: #d8eee3;
-      --line: rgba(28, 30, 33, 0.12);
-      --glass: rgba(255, 255, 255, 0.55);
-      --max: 68rem;
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: Manrope, "Segoe UI", sans-serif;
-      color: var(--ink);
-      background: var(--bg1);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--accent); text-underline-offset: 0.18em; }
-    a:hover { color: var(--accent-deep); }
-
-    /* ---- Hero: full-bleed atmosphere ---- */
-    .hero {
-      position: relative;
-      min-height: 100svh;
-      display: grid;
-      align-items: end;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse 90% 70% at 78% 28%, rgba(21, 132, 87, 0.22), transparent 55%),
-        radial-gradient(ellipse 70% 50% at 12% 80%, rgba(120, 160, 190, 0.18), transparent 50%),
-        linear-gradient(165deg, #d9e8e0 0%, var(--bg0) 42%, #eef2f0 100%);
-    }
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(28, 30, 33, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(28, 30, 33, 0.035) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 20%, transparent 75%);
-      pointer-events: none;
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      width: min(100% - 2.5rem, var(--max));
-      margin: 0 auto;
-      padding: 5.5rem 0 4.5rem;
-      display: grid;
-      gap: 1.25rem;
-      max-width: 34rem;
-    }
-
-    .brand {
-      font-family: Syne, Manrope, sans-serif;
-      font-weight: 800;
-      font-size: clamp(3rem, 9vw, 5.25rem);
-      letter-spacing: -0.04em;
-      line-height: 0.95;
-      color: var(--ink);
-    }
-    .brand span {
-      display: block;
-      font-size: 0.28em;
-      font-weight: 600;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.55rem;
-    }
-
-    .lede {
-      font-size: clamp(1.15rem, 2.4vw, 1.4rem);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      max-width: 22ch;
-    }
-    .support {
-      color: var(--ink-dim);
-      font-size: 1.02rem;
-      max-width: 36ch;
-    }
-
-    .cta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem 1rem;
-      align-items: center;
-      margin-top: 0.5rem;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.85rem 1.35rem;
-      border-radius: 10px;
-      font: inherit;
-      font-weight: 700;
-      font-size: 0.98rem;
-      text-decoration: none;
-      border: 1px solid transparent;
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-    .btn:hover { transform: translateY(-1px); }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-    }
-    .btn-primary:hover {
-      background: var(--accent-deep);
-      color: #fff;
-    }
-    .btn-ghost {
-      background: var(--glass);
-      color: var(--ink);
-      border-color: var(--line);
-      backdrop-filter: blur(10px);
-    }
-    .btn-ghost:hover { border-color: var(--accent); color: var(--accent-deep); }
-    .meta {
-      font-size: 0.88rem;
-      color: var(--ink-dim);
-    }
-
-    /* Product silhouette — dominant visual plane */
-    .stage {
-      position: absolute;
-      z-index: 1;
-      inset: 8% 4% 18% 38%;
-      pointer-events: none;
-    }
-    .window {
-      position: absolute;
-      inset: 8% 6% 10% 4%;
-      border-radius: 14px;
-      background:
-        linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.28));
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow:
-        0 28px 64px rgba(40, 55, 80, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      overflow: hidden;
-      transform: perspective(1200px) rotateY(-8deg) rotateX(4deg);
-      animation: float-win 9s ease-in-out infinite;
-    }
-    .window::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 30% 25%, rgba(21, 132, 87, 0.18), transparent 40%),
-        linear-gradient(180deg, #f7faf8 0%, #e4eee8 100%);
-    }
-    .window::after {
-      content: "";
-      position: absolute;
-      left: 10%;
-      right: 10%;
-      top: 18%;
-      height: 58%;
-      border-radius: 8px;
-      background:
-        linear-gradient(90deg, transparent 0 12%, rgba(28, 30, 33, 0.06) 12% 13%, transparent 13%),
-        repeating-linear-gradient(
-          180deg,
-          rgba(28, 30, 33, 0.05) 0 10px,
-          transparent 10px 22px
-        );
-      opacity: 0.7;
-    }
-    .ball {
-      position: absolute;
-      width: clamp(2.6rem, 4.2vw, 3.4rem);
-      height: clamp(2.6rem, 4.2vw, 3.4rem);
-      border-radius: 50%;
-      right: 14%;
-      bottom: 22%;
-      background:
-        radial-gradient(circle at 35% 30%, #7ad4a8, var(--accent) 55%, var(--accent-deep));
-      box-shadow:
-        0 10px 24px rgba(21, 132, 87, 0.35),
-        inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      animation: float-ball 5.5s ease-in-out infinite;
-    }
-    .ball::after {
-      content: "";
-      position: absolute;
-      inset: 22%;
-      border-radius: 50%;
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
-    }
-
-    @keyframes float-win {
-      0%, 100% { transform: perspective(1200px) rotateY(-8deg) rotateX(4deg) translateY(0); }
-      50% { transform: perspective(1200px) rotateY(-6deg) rotateX(3deg) translateY(-10px); }
-    }
-    @keyframes float-ball {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-12px); }
-    }
-
-    @media (max-width: 860px) {
-      .stage {
-        inset: auto 5% 42% 5%;
-        height: 38vh;
-      }
-      .hero-inner {
-        padding-top: 48vh;
-        max-width: none;
-      }
-      .window { transform: none; animation: none; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .window, .ball { animation: none; }
-      .btn:hover { transform: none; }
-    }
-
-    /* ---- Sections ---- */
-    main { background: var(--bg1); }
-    section {
-      width: min(100% - 2.5rem, var(--max));
-      margin: 0 auto;
-      padding: 4.5rem 0;
-      border-top: 1px solid var(--line);
-    }
-    section:first-of-type { border-top: 0; }
-    .sec-kicker {
-      font-family: Syne, Manrope, sans-serif;
-      font-weight: 700;
-      font-size: 0.78rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.75rem;
-    }
-    .sec-title {
-      font-family: Syne, Manrope, sans-serif;
-      font-weight: 700;
-      font-size: clamp(1.6rem, 3vw, 2.1rem);
-      letter-spacing: -0.03em;
-      margin-bottom: 0.6rem;
-    }
-    .sec-lead {
-      color: var(--ink-dim);
-      max-width: 48ch;
-      margin-bottom: 2rem;
-    }
-
-    .points {
-      list-style: none;
-      display: grid;
-      gap: 1.35rem;
-      max-width: 40rem;
-    }
-    .points li {
-      display: grid;
-      grid-template-columns: 2.5rem 1fr;
-      gap: 0.85rem;
-      align-items: start;
-    }
-    .points strong {
-      display: block;
-      font-size: 1.05rem;
-      margin-bottom: 0.15rem;
-    }
-    .points p { color: var(--ink-dim); font-size: 0.98rem; }
-    .mark {
-      width: 2.5rem;
-      height: 2.5rem;
-      border-radius: 10px;
-      background: var(--accent-fill);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
-      font-family: Syne, sans-serif;
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .req {
-      display: grid;
-      gap: 0.55rem;
-      color: var(--ink-dim);
-      font-size: 0.98rem;
-    }
-    .req code {
-      font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
-      font-size: 0.9em;
-      background: rgba(21, 132, 87, 0.08);
-      padding: 0.1em 0.35em;
-      border-radius: 4px;
-      color: var(--ink);
-    }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 2rem 0 2.75rem;
-      color: var(--ink-dim);
-      font-size: 0.9rem;
-    }
-    footer .wrap {
-      width: min(100% - 2.5rem, var(--max));
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem 1.5rem;
-      justify-content: space-between;
-      align-items: baseline;
-    }
-    footer strong {
-      font-family: Syne, Manrope, sans-serif;
-      color: var(--ink);
-      font-weight: 700;
-    }
+    /* 设计稿导出的自定义动效，补齐以保证浮动/投影效果生效 */
+    @keyframes float-desktop { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+    @keyframes float-mobile { 0%, 100% { translate: 0 0; } 50% { translate: 0 8px; } }
+    .animate-float-desktop { animation: float-desktop 7s ease-in-out infinite; }
+    .animate-float-mobile { animation: float-mobile 6.5s ease-in-out infinite; }
+    .shadow-stage-desktop { box-shadow: 0 24px 60px -20px rgba(15, 23, 42, 0.18), 0 8px 24px -12px rgba(37, 99, 235, 0.14); }
+    .floating-dock-orb { box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.55); }
   </style>
 </head>
-<body>
-  <header class="hero">
-    <div class="stage" aria-hidden="true">
-      <div class="window"></div>
-      <div class="ball"></div>
-    </div>
-    <div class="hero-inner">
-      <h1 class="brand"><span>Browser</span>Superlight</h1>
-      <p class="lede">整窗都是网页。</p>
-      <p class="support">Windows 全面屏浏览器：触摸优化，极轻启动，严格控制内存与硬盘占用。</p>
-      <div class="cta">
-        <a class="btn btn-primary" id="download" href="https://github.com/DYD-Tech/superlight-browser-site/releases/latest/download/SuperlightBrowser-Setup.msi">下载 Windows 安装包</a>
-        <a class="btn btn-ghost" href="#features">了解更多</a>
+<body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary selection:text-white min-h-screen">
+
+  <header class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200/80">
+    <div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-6">
+      <div class="flex items-center gap-8">
+        <a class="flex items-center gap-3 group" data-path="features" href="#">
+          <img src="assets/brand-logo.png" alt="Superlight" class="w-8 h-8 rounded-lg shadow-sm object-contain">
+          <div class="flex flex-col">
+            <span class="font-headline-md text-[20px] tracking-tight font-bold text-slate-900">Superlight</span>
+          </div>
+        </a>
+        <nav class="hidden xl:flex items-center gap-6" data-active-classes="text-blue-600 font-semibold">
+          <a aria-current="page" class="transition-colors text-blue-600 font-semibold text-sm" data-path="features" href="#">特性 Features</a>
+          <a class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors" data-path="philosophy" href="#">理念 Philosophy</a>
+          <a class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors" data-path="floating-dock" href="#">交互悬浮球</a>
+          <a class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors" data-path="architecture" href="#">技术架构</a>
+          <a class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors" data-path="changelog" href="#">更新日志 Changelog</a>
+        </nav>
       </div>
-      <p class="meta">当前版本 <strong id="version">1.0.0</strong> · 需 WebView2 Runtime · x64 （Win10/11 自带）</p>
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2">
+          <a class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100/70 text-blue-600 font-medium text-xs border border-blue-200 transition-all" href="https://github.com/DYD-Tech/superlight-browser-site/releases/latest/download/SuperlightBrowser-Setup.msi">
+            <span class="material-symbols-outlined text-[16px]">desktop_windows</span>
+            <span class="">Windows 版</span>
+          </a>
+          <a class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium text-xs shadow-sm transition-all" href="#download-android">
+            <span class="material-symbols-outlined text-[16px]">phone_android</span>
+            <span class="">Android 版</span>
+          </a>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section id="features">
-      <p class="sec-kicker">Product</p>
-      <h2 class="sec-title">少做一点，把屏留给网页</h2>
-      <p class="sec-lead">Superlight 不做「又一个 Chrome」。不被定义，重新定义。</p>
-      <ul class="points">
-        <li>
-          <span class="mark" aria-hidden="true">1</span>
-          <div>
-            <strong>全面屏 + 悬浮球</strong>
-            <p>没有系统标题栏，也没有常驻工具栏。工具行按需出现；后退、新标签、关标签可以在球上手势完成。</p>
-          </div>
-        </li>
-        <li>
-          <span class="mark" aria-hidden="true">2</span>
-          <div>
-            <strong>多开与省内存</strong>
-            <p>多窗口、多标签；后台页降内存、闲置可挂起。磁盘缓存有上限，本机数据可控。</p>
-          </div>
-        </li>
-        <li>
-          <span class="mark" aria-hidden="true">3</span>
-          <div>
-            <strong>鼠触两套语义</strong>
-            <p>鼠标拖球移窗；触摸交给网页自己。分屏、书签、历史、广告拦截、旁路 AI 面板都在，但不堆云账号。</p>
-          </div>
-        </li>
-      </ul>
-    </section>
+  <main class="w-full pt-20 bg-[#faf8ff]">
+    <div class="flex flex-col w-full relative overflow-hidden">
 
-    <section id="install">
-      <p class="sec-kicker">Install</p>
-      <h2 class="sec-title">安装说明</h2>
-      <p class="sec-lead">首装请用页面上的向导安装包。新版本通过 GitHub Releases 发布；应用内可检查更新。</p>
-      <div class="req">
-        <p>系统：Windows 10 / 11，64 位</p>
-        <p>运行时：已安装 <a href="https://developer.microsoft.com/microsoft-edge/webview2/" rel="noopener">WebView2 Evergreen Runtime</a>（多数 Win10/11 已有）</p>
-        <p>安装包与更新均来自本仓库的 <a href="https://github.com/DYD-Tech/superlight-browser-site/releases">Releases</a></p>
-      </div>
-      <div class="cta" style="margin-top: 1.75rem;">
-        <a class="btn btn-primary" href="https://github.com/DYD-Tech/superlight-browser-site/releases/latest/download/SuperlightBrowser-Setup.msi">下载安装包</a>
-      </div>
-    </section>
+      <!-- Bright Airy Glow Gradients -->
+      <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-gradient-to-b from-blue-100/70 via-sky-50/50 to-transparent blur-[110px] pointer-events-none rounded-full -z-10"></div>
+      <div class="absolute top-[800px] right-[-100px] w-[500px] h-[500px] bg-indigo-50/80 blur-[120px] pointer-events-none rounded-full -z-10"></div>
+      <div class="absolute top-[1700px] left-[-120px] w-[500px] h-[500px] bg-blue-50/70 blur-[130px] pointer-events-none rounded-full -z-10"></div>
+
+      <!-- Hero Section -->
+      <section class="max-w-7xl mx-auto w-full px-6 lg:px-12 pt-8 lg:pt-16 pb-16 lg:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          <!-- Left Column: Copy & Actions -->
+          <div class="lg:col-span-6 flex flex-col items-start text-left z-10">
+            <!-- Main Headline -->
+            <h1 class="font-headline-xl text-3xl sm:text-5xl lg:text-headline-xl tracking-tight text-slate-900 leading-[1.12] mb-5">
+              整窗都是网页<span class="text-blue-600">。</span>
+            </h1>
+            <!-- Subheadline -->
+            <p class="font-body-lg text-slate-600 leading-relaxed mb-8 max-w-xl text-base sm:text-lg">Windows 无边框浏览器：触摸优化，极轻启动，严格控制内存与硬盘占用。不做「又一个 Chrome」，不被定义，重新定义。</p>
+            <!-- Call to Actions -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 w-full sm:w-auto mb-6">
+              <a class="inline-flex items-center justify-between gap-4 px-5 py-3.5 rounded-xl bg-blue-600 text-white shadow-[0_4px_20px_rgba(37,99,235,0.25)] hover:bg-blue-700 hover:shadow-[0_6px_24px_rgba(37,99,235,0.35)] transition-all group" href="https://github.com/DYD-Tech/superlight-browser-site/releases/latest/download/SuperlightBrowser-Setup.msi">
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-[24px] transition-transform group-hover:-translate-y-0.5">desktop_windows</span>
+                  <div class="flex flex-col text-left">
+                    <span class="text-sm font-bold leading-tight">下载 Windows 版</span>
+                    <span class="text-[11px] text-blue-100 font-label-mono mt-0.5">v1.0.0 · MSI 安装包 (64位)</span>
+                  </div>
+                </div>
+                <span class="font-label-mono text-[11px] px-2 py-0.5 rounded bg-white/20 text-white shrink-0">Win10/11</span>
+              </a>
+              <a class="inline-flex items-center justify-between gap-4 px-5 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 hover:border-slate-300 shadow-sm transition-all group" href="#download-android" id="download-android">
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-[24px] text-blue-600 transition-transform group-hover:-translate-y-0.5">phone_android</span>
+                  <div class="flex flex-col text-left">
+                    <span class="text-sm font-bold text-slate-900 leading-tight">下载 Android 版</span>
+                    <span class="text-[11px] text-slate-500 font-label-mono mt-0.5">v1.2.0 · APK 安装包</span>
+                  </div>
+                </div>
+                <span class="font-label-mono text-[11px] px-2 py-0.5 rounded bg-blue-50 text-blue-600 border border-blue-200 shrink-0">Android 8.0+</span>
+              </a>
+            </div>
+            <!-- Requirements Tagline -->
+            <div class="inline-flex items-center gap-2 text-slate-500 text-xs">
+              <span class="material-symbols-outlined text-[16px] text-blue-600">verified</span>
+              <span class="">Windows (Edge WebView2) 与 Android 双端独立维护、独立更新发布</span>
+            </div>
+            <!-- Dual Feature Badges -->
+            <div class="flex flex-wrap items-center gap-3 mt-8 pt-6 border-t border-slate-200/80 w-full">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200/90 text-slate-600 text-xs font-medium shadow-xs">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+                <span class="">纯软件界面 · 0像素边框</span>
+              </div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-slate-200/90 text-slate-600 text-xs font-medium shadow-xs">
+                <span class="material-symbols-outlined text-blue-600 text-[14px]">devices</span>
+                <span class="">桌面与移动全屏无界</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Floating Dual Browser Showcase Stage -->
+          <div class="lg:col-span-6 relative flex items-center justify-center w-full min-h-[420px] lg:min-h-[500px]">
+            <!-- Subtle Stage Glow Behind Window -->
+            <div class="absolute -inset-4 bg-gradient-to-tr from-blue-500/10 via-indigo-400/5 to-transparent rounded-full blur-3xl pointer-events-none"></div>
+
+            <!-- COMPONENT 1: SUPERLIGHT DESKTOP FLOATING WINDOW PREVIEW -->
+            <div class="superlight-desktop-preview relative w-full max-w-[580px] rounded-2xl bg-white border border-slate-200/90 shadow-stage-desktop animate-float-desktop transition-all duration-300 hover:shadow-2xl" id="superlight-desktop-preview">
+              <!-- Window Canvas: Zero Pixels Chrome, pure webpage viewport -->
+              <div class="browser-window-canvas relative w-full aspect-[16/10.5] rounded-2xl overflow-hidden bg-slate-50 flex flex-col justify-between select-none">
+                <!-- Real UI Mockup Image Layer -->
+                <img alt="Superlight Browser Floating Desktop UI" class="absolute inset-0 w-full h-full object-cover object-left-top" src="assets/hero-desktop-preview.png">
+
+                <!-- Interactive Floating Orb (Signature Superlight Feature) -->
+                <div class="relative z-20 p-5 flex justify-end items-end w-full">
+                  <div class="group/orb cursor-pointer relative flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-tr from-blue-600 via-blue-500 to-sky-400 border-2 border-white floating-dock-orb transition-all duration-300 hover:scale-110 active:scale-95" title="Superlight 交互悬浮球：手势、多标签、随手唤出">
+                    <div class="w-6 h-6 rounded-full border border-white/50 bg-white/20 flex items-center justify-center">
+                      <span class="w-2 h-2 rounded-full bg-white shadow-xs"></span>
+                    </div>
+                    <!-- Tooltip -->
+                    <div class="absolute -top-9 right-0 bg-slate-900 text-white font-mono text-[11px] px-2.5 py-1 rounded-lg opacity-0 group-hover/orb:opacity-100 transition-opacity whitespace-nowrap shadow-md pointer-events-none">
+                      Superlight 交互球 (Dock Orb)
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- COMPONENT 2: SUPERLIGHT MOBILE FLOATING WINDOW PREVIEW (Pure Software Interface, No Phone Shell) -->
+            <div class="superlight-mobile-preview absolute -right-3 -bottom-6 sm:-right-4 sm:-bottom-8 w-[170px] sm:w-[210px] rounded-2xl bg-white/90 backdrop-blur-xl border border-slate-200/80 shadow-2xl animate-float-mobile z-30 transition-all duration-300 hover:scale-105 overflow-hidden" id="superlight-mobile-preview">
+              <div class="browser-window-canvas relative w-full aspect-[9/17.5] bg-white flex flex-col justify-between p-3 select-none">
+                <!-- Webpage Viewport Simulation -->
+                <div class="flex-1 flex flex-col gap-2 mt-3">
+                  <div class="h-2.5 w-3/4 rounded bg-slate-200/80"></div>
+                  <div class="h-1.5 w-full rounded bg-slate-100"></div>
+                  <div class="h-1.5 w-5/6 rounded bg-slate-100"></div>
+                  <div class="h-12 w-full rounded-xl bg-blue-50/80 border border-blue-200/60 mt-1 flex items-center justify-center">
+                    <span class="text-[9px] font-medium text-blue-600 font-mono">superlight://read</span>
+                  </div>
+                  <div class="h-1.5 w-full rounded bg-slate-100 mt-1"></div>
+                  <div class="h-1.5 w-4/5 rounded bg-slate-100"></div>
+                </div>
+                <!-- Signature Floating Orb (Pure Software Floating Dock) -->
+                <div class="relative z-20 flex justify-end items-end w-full pt-2">
+                  <div class="group/orb cursor-pointer relative flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-tr from-blue-600 via-blue-500 to-sky-400 border border-white floating-dock-orb shadow-md hover:scale-110 active:scale-95 transition-all">
+                    <div class="w-3 h-3 rounded-full border border-white/50 bg-white/20 flex items-center justify-center">
+                      <span class="w-1 h-1 rounded-full bg-white shadow-xs"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Core Highlights (少做一点，把屏留给网页) -->
+      <section class="max-w-7xl mx-auto w-full px-6 lg:px-12 py-16">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+          <div class="flex flex-col gap-2.5">
+            <div class="inline-flex items-center gap-2 font-label-mono text-xs text-blue-600 font-semibold tracking-wider uppercase">
+              <span class="h-0.5 w-6 bg-blue-600 rounded-full"></span>
+              <span class="">Core Engineering · 核心理念</span>
+            </div>
+            <h2 class="font-headline-lg text-2xl sm:text-headline-lg text-slate-900 tracking-tight font-bold">
+              少做一点，把屏留给网页
+            </h2>
+          </div>
+          <p class="font-body-md text-slate-600 max-w-md">
+            Superlight 不做「又一个 Chrome」。摒弃臃肿的工具栏与侵入式面板，不被定义，重新定义浏览体验。
+          </p>
+        </div>
+        <!-- Bento Grid Cards (Light Modern Aesthetic) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1 -->
+          <div class="relative flex flex-col justify-between p-8 rounded-2xl bg-white border border-slate-200/90 hover:border-blue-400 hover:shadow-lg transition-all duration-300 group hover:-translate-y-1 shadow-sm">
+            <div class="flex flex-col gap-5">
+              <div class="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors shadow-sm">
+                <span class="material-symbols-outlined text-[26px]">aspect_ratio</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <div class="font-label-mono text-xs text-blue-600 font-bold">01 / CANVAS &amp; DOCK</div>
+                <h3 class="font-headline-sm text-lg text-slate-900 font-bold">无边框 + 悬浮球</h3>
+                <p class="font-body-md text-slate-600 leading-relaxed text-sm">
+                  没有系统标题栏，也没有常驻工具栏。工具行按需随心出现；后退、新建标签、关闭标签可以在精致悬浮球上手势一触即达。
+                </p>
+              </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 group-hover:text-blue-600 transition-colors font-medium">
+              <span class="">100% 视口网页满屏</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </div>
+          </div>
+          <!-- Card 2 -->
+          <div class="relative flex flex-col justify-between p-8 rounded-2xl bg-white border border-slate-200/90 hover:border-sky-400 hover:shadow-lg transition-all duration-300 group hover:-translate-y-1 shadow-sm">
+            <div class="flex flex-col gap-5">
+              <div class="w-12 h-12 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-600 group-hover:bg-sky-600 group-hover:text-white transition-colors shadow-sm">
+                <span class="material-symbols-outlined text-[26px]">speed</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <div class="font-label-mono text-xs text-sky-600 font-bold">02 / PERFORMANCE</div>
+                <h3 class="font-headline-sm text-lg text-slate-900 font-bold">多开与极致省内存</h3>
+                <p class="font-body-md text-slate-600 leading-relaxed text-sm">
+                  多窗口、多标签随心切换；后台静默页智能降内存、闲置智能挂起休眠。严格限制磁盘缓存上限，本机数据绝对可控无云端绑定。
+                </p>
+              </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 group-hover:text-sky-600 transition-colors font-medium">
+              <span class="">低至 80MB 常驻内存</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </div>
+          </div>
+          <!-- Card 3 -->
+          <div class="relative flex flex-col justify-between p-8 rounded-2xl bg-white border border-slate-200/90 hover:border-indigo-400 hover:shadow-lg transition-all duration-300 group hover:-translate-y-1 shadow-sm">
+            <div class="flex flex-col gap-5">
+              <div class="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors shadow-sm">
+                <span class="material-symbols-outlined text-[26px]">touch_app</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <div class="font-label-mono text-xs text-indigo-600 font-bold">03 / DUAL INTERACTION</div>
+                <h3 class="font-headline-sm text-lg text-slate-900 font-bold">鼠触双套专属语义</h3>
+                <p class="font-body-md text-slate-600 leading-relaxed text-sm">
+                  鼠标拖曳悬浮球任意移窗；触摸手势完整归还网页自身。分屏浏览、书签管理、历史记录、智能广告拦截、旁路 AI 面板一应俱全。
+                </p>
+              </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 group-hover:text-indigo-600 transition-colors font-medium">
+              <span class="">无缝支持平板二合一</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Comparison / Architecture Contrast Section (Light Mode) -->
+      <section class="max-w-7xl mx-auto w-full px-6 lg:px-12 py-16">
+        <div class="rounded-3xl bg-slate-50/80 border border-slate-200/90 p-8 lg:p-12 shadow-sm">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="font-label-mono text-xs font-semibold text-blue-600 uppercase tracking-wider">PARADIGM SHIFT</span>
+            <h2 class="font-headline-lg text-2xl sm:text-headline-lg text-slate-900 mt-2 font-bold">突破传统浏览器的空间枷锁</h2>
+            <p class="font-body-md text-slate-600 mt-3">将多达 25% 被各类标签栏和搜索框侵占的屏幕像素，完整释放给网页正文。</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+            <!-- Traditional Browser Card (Subtle Muted Neutral) -->
+            <div class="p-6 sm:p-8 rounded-2xl bg-white border border-slate-200 flex flex-col justify-between shadow-sm">
+              <div>
+                <div class="flex items-center justify-between pb-4 border-b border-slate-100 mb-6">
+                  <span class="font-headline-sm text-lg font-bold text-slate-700">传统浏览器</span>
+                  <span class="font-label-mono text-xs text-red-600 font-medium px-2.5 py-1 rounded-full bg-red-50 border border-red-200">HEAVY &amp; TIRED</span>
+                </div>
+                <ul class="flex flex-col gap-4 text-slate-600 font-body-md text-sm">
+                  <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-red-500 text-[20px] shrink-0 mt-0.5">close</span>
+                    <span class="">常驻厚重标题栏、搜索栏、标签栏，蚕食纵向显示面积</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-red-500 text-[20px] shrink-0 mt-0.5">close</span>
+                    <span class="">标签开多后内存急剧膨胀，后台标签无底线占用硬件资源</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-red-500 text-[20px] shrink-0 mt-0.5">close</span>
+                    <span class="">捆绑复杂的云端账号、遥测统计、臃肿的信息流推荐</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-red-500 text-[20px] shrink-0 mt-0.5">close</span>
+                    <span class="">触摸屏上极易误触密集的小标签与微型关闭按钮</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="mt-8 pt-4 border-t border-slate-100 text-slate-400 font-label-mono text-xs font-medium">
+                有效内容占比: ~76%
+              </div>
+            </div>
+            <!-- Superlight Card (Crisp White Card with Blue Glow Highlight) -->
+            <div class="p-6 sm:p-8 rounded-2xl bg-white border-2 border-blue-500 flex flex-col justify-between shadow-[0_8px_30px_rgba(37,99,235,0.08)] relative overflow-hidden">
+              <div class="absolute -top-12 -right-12 w-36 h-36 bg-blue-100/60 blur-2xl rounded-full pointer-events-none"></div>
+              <div>
+                <div class="flex items-center justify-between pb-4 border-b border-blue-100 mb-6">
+                  <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-blue-600 shadow-[0_0_8px_rgba(37,99,235,0.6)]"></span>
+                    <span class="font-headline-sm text-lg font-bold text-slate-900">Superlight 浏览器</span>
+                  </div>
+                  <span class="font-label-mono text-xs font-semibold text-blue-600 px-2.5 py-1 rounded-full bg-blue-50 border border-blue-200">PURE MINIMALISM</span>
+                </div>
+                <ul class="flex flex-col gap-4 text-slate-800 font-body-md text-sm">
+                  <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-blue-600 text-[20px] shrink-0 mt-0.5">check_circle</span>
+                    <span class="font-medium text-slate-900">100% 无边框纯粹沉浸，工具行随手势唤出，不占 1 像素空间</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-blue-600 text-[20px] shrink-0 mt-0.5">check_circle</span>
+                    <span class="font-medium text-slate-900">后台页自动智能挂起休眠，严格控制磁盘缓存，随开随走</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-blue-600 text-[20px] shrink-0 mt-0.5">check_circle</span>
+                    <span class="font-medium text-slate-900">无云端绑定，本机数据绝对可控，启动极轻，完全开源透明</span>
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-blue-600 text-[20px] shrink-0 mt-0.5">check_circle</span>
+                    <span class="font-medium text-slate-900">专为触摸及鼠标优化的悬浮球语义：拖曳、手势、点击各司其职</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="mt-8 pt-4 border-t border-blue-100 text-blue-600 font-label-mono text-xs font-semibold flex items-center justify-between">
+                <span class="">有效内容占比: 100% 满窗视口</span>
+                <span class="material-symbols-outlined text-[18px]">verified</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Installation & System Architecture Specs (Light Mode Grid) -->
+      <section class="max-w-7xl mx-auto w-full px-6 lg:px-12 py-16">
+        <div class="flex flex-col lg:flex-row gap-12 items-start">
+          <div class="lg:w-5/12 flex flex-col gap-4">
+            <div class="inline-flex items-center gap-2 font-label-mono text-xs text-blue-600 font-semibold tracking-wider uppercase">
+              <span class="h-0.5 w-6 bg-blue-600 rounded-full"></span>
+              <span class="">Specifications · 安装指南</span>
+            </div>
+            <h2 class="font-headline-lg text-2xl sm:text-headline-lg text-slate-900 font-bold tracking-tight">
+              极简轻量，开箱即用
+            </h2>
+            <p class="font-body-md text-slate-600 leading-relaxed text-sm">
+              首装请下载标准 Windows 向导安装包 (MSI)。新版本均通过 GitHub Releases 持续透明发布，应用内置自动检查更新通道。
+            </p>
+            <div class="mt-4 flex flex-col gap-3">
+              <a class="inline-flex items-center justify-between p-4 rounded-xl bg-white hover:bg-blue-50/40 border border-slate-200 hover:border-blue-300 shadow-sm transition-all group" href="https://github.com/DYD-Tech/superlight-browser-site/releases/latest/download/SuperlightBrowser-Setup.msi">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-[22px]">desktop_windows</span>
+                  </div>
+                  <div class="flex flex-col text-left">
+                    <span class="text-sm font-semibold text-slate-900">SuperlightBrowser-Setup.msi</span>
+                    <span class="font-label-mono text-xs text-slate-500">v1.0.0 · x64 安装向导 (Windows 10/11)</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-slate-400 group-hover:text-blue-600 transition-colors">download</span>
+              </a>
+              <a class="inline-flex items-center justify-between p-4 rounded-xl bg-white hover:bg-blue-50/40 border border-slate-200 hover:border-blue-300 shadow-sm transition-all group" href="#download-android">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                    <span class="material-symbols-outlined text-[22px]">phone_android</span>
+                  </div>
+                  <div class="flex flex-col text-left">
+                    <span class="text-sm font-semibold text-slate-900">SuperlightBrowser.apk</span>
+                    <span class="font-label-mono text-xs text-slate-500">v1.2.0 · 原生轻量安装包 (Android 8.0+)</span>
+                  </div>
+                </div>
+                <span class="material-symbols-outlined text-slate-400 group-hover:text-blue-600 transition-colors">download</span>
+              </a>
+            </div>
+          </div>
+          <!-- Specs Table Grid (Clean white surface cards) -->
+          <div class="lg:w-7/12 w-full grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex flex-col gap-2 hover:border-blue-300 transition-all">
+              <span class="material-symbols-outlined text-blue-600 text-[24px]">desktop_windows</span>
+              <span class="font-label-mono text-xs text-slate-400 uppercase mt-2 font-medium">OS Compatibility</span>
+              <span class="font-headline-sm text-lg font-bold text-slate-900">Windows 10 / 11</span>
+              <span class="font-body-sm text-slate-500">原生 64位 (x64) 架构，深度适配现代触控笔记本与二合一设备</span>
+            </div>
+            <div class="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex flex-col gap-2 hover:border-sky-300 transition-all">
+              <span class="material-symbols-outlined text-sky-600 text-[24px]">code</span>
+              <span class="font-label-mono text-xs text-slate-400 uppercase mt-2 font-medium">Rendering Engine</span>
+              <span class="font-headline-sm text-lg font-bold text-slate-900">Edge WebView2</span>
+              <span class="font-body-sm text-slate-500">使用系统共享常驻渲染引擎，免去重复打包 Chromium 的庞大体积</span>
+            </div>
+            <div class="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex flex-col gap-2 hover:border-indigo-300 transition-all">
+              <span class="material-symbols-outlined text-indigo-600 text-[24px]">devices</span>
+              <span class="font-label-mono text-xs text-slate-400 uppercase mt-2 font-medium">Cross Platform</span>
+              <span class="font-headline-sm text-lg font-bold text-slate-900">双端独立发布</span>
+              <span class="font-body-sm text-slate-500">Windows 与 Android 分支保持独立演进与版本节奏，纯粹无预装插件</span>
+            </div>
+            <div class="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex flex-col gap-2 hover:border-emerald-300 transition-all">
+              <span class="material-symbols-outlined text-emerald-600 text-[24px]">security</span>
+              <span class="font-label-mono text-xs text-slate-400 uppercase mt-2 font-medium">Local Data Control</span>
+              <span class="font-headline-sm text-lg font-bold text-slate-900">100% 本机受控</span>
+              <span class="font-body-sm text-slate-500">磁盘缓存严格配额，不捆绑强制云同步与后台跟踪进程</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom CTA Banner (Bright Gradient Card) -->
+      <section class="max-w-7xl mx-auto w-full px-6 lg:px-12 pt-10 pb-20">
+        <div class="relative rounded-3xl overflow-hidden bg-gradient-to-b from-blue-50/80 via-white to-blue-50/40 border border-blue-200/80 p-10 lg:p-16 text-center shadow-lg backdrop-blur-xl">
+          <!-- Glow Accents inside Banner -->
+          <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-100/50 rounded-full blur-[90px] pointer-events-none"></div>
+          <div class="relative z-10 flex flex-col items-center max-w-3xl mx-auto">
+            <div class="w-14 h-14 rounded-2xl bg-white border border-blue-200 flex items-center justify-center text-blue-600 mb-6 shadow-sm">
+              <span class="material-symbols-outlined text-[30px]">fullscreen</span>
+            </div>
+            <h2 class="font-headline-lg text-2xl sm:text-headline-lg text-slate-900 font-bold tracking-tight mb-4">
+              告别厚重边框，把屏幕完整归还给内容。
+            </h2>
+            <p class="font-body-lg text-slate-600 mb-9 max-w-xl text-base">
+              体验前所未有的纯粹无界触感与现代极速启动，现在就下载 Superlight Windows 版。
+            </p>
+            <div class="flex flex-col sm:flex-row items-center gap-3.5 w-full sm:w-auto">
+              <a class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-blue-600 text-white font-medium text-sm shadow-[0_4px_24px_rgba(37,99,235,0.3)] hover:bg-blue-700 hover:shadow-[0_6px_28px_rgba(37,99,235,0.4)] transition-all group" href="https://github.com/DYD-Tech/superlight-browser-site/releases/latest/download/SuperlightBrowser-Setup.msi">
+                <span class="material-symbols-outlined text-[20px] transition-transform group-hover:-translate-y-0.5">desktop_windows</span>
+                <span class="font-semibold">下载 Windows 版 (v1.0.0)</span>
+              </a>
+              <a class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-medium text-sm border border-slate-200 hover:border-slate-300 shadow-sm transition-all group" href="#download-android">
+                <span class="material-symbols-outlined text-[20px] text-blue-600 transition-transform group-hover:-translate-y-0.5">phone_android</span>
+                <span class="font-semibold">下载 Android 版 (v1.2.0)</span>
+              </a>
+            </div>
+            <div class="mt-8 font-label-mono text-xs text-slate-500">Superlight · 无边框极简浏览器 · 本站公开托管安装包与更新</div>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <footer>
-    <div class="wrap">
-      <p><strong>Superlight</strong> · 全面屏极简浏览器</p>
-      <p>本站公开托管安装包与更新</p>
+  <footer class="w-full bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 py-14 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center gap-3">
+          <img src="assets/brand-logo.png" alt="Superlight" class="w-7 h-7 rounded-lg shadow-sm object-contain">
+          <span class="font-headline-sm text-base font-bold text-slate-900">Superlight Browser</span>
+        </div>
+        <p class="font-body-sm text-slate-500 max-w-md text-xs leading-relaxed">Next-generation hyper-speed edge canvas powered by WebView2 runtime, precision reactive engineering, and boundary-free minimalism.</p>
+        <div class="font-label-mono text-xs text-slate-400 mt-2">© 2025 Superlight Project. All rights reserved. Precision Redefined.</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 md:gap-8">
+        <a class="text-xs font-medium text-slate-600 hover:text-blue-600 transition-colors flex items-center gap-1.5" href="https://learn.microsoft.com/microsoft-edge/webview2/" rel="noreferrer" target="_blank">
+          <span class="material-symbols-outlined text-[16px]">menu_book</span>
+          <span class="">WebView2 Runtime Docs</span>
+        </a>
+        <a class="text-xs font-medium text-slate-600 hover:text-blue-600 transition-colors flex items-center gap-1.5" data-path="changelog" href="#">
+          <span class="material-symbols-outlined text-[16px]">update</span>
+          <span class="">Release Notes</span>
+        </a>
+        <a class="text-xs font-medium text-slate-600 hover:text-blue-600 transition-colors flex items-center gap-1.5" data-path="philosophy" href="#">
+          <span class="material-symbols-outlined text-[16px]">fingerprint</span>
+          <span class="">Architecture Manifesto</span>
+        </a>
+      </div>
     </div>
   </footer>
-  <script>
-    (function () {
-      var el = document.getElementById("version");
-      if (!el) return;
-      fetch("https://api.github.com/repos/DYD-Tech/superlight-browser-site/releases/latest")
-        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-        .then(function (data) {
-          var tag = (data && data.tag_name) ? String(data.tag_name) : "";
-          if (!tag) return;
-          el.textContent = tag.replace(/^v/i, "");
-        })
-        .catch(function () { /* keep fallback in HTML */ });
-    })();
-  </script>
+
 </body>
 </html>

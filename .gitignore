@@ -10,3 +10,6 @@ Desktop.ini
 *.pdb
 *.ilk
 *.obj
+
+# Local reference material
+ref/
