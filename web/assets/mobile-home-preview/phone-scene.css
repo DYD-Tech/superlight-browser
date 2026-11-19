@@ -1,0 +1,17 @@
+/* 截图底栏高 185/1260；原生内容高 48dp。完整基准与测量记录见 README。 */
+.phone-scene{--chrome-height:14.682540cqw;--chrome-dp:0.305886cqw;background:#f4f6fa;color:#1c1c1e}
+.phone-backdrop{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none}
+.tabs-chrome{position:absolute;bottom:0;left:0;right:0;height:var(--chrome-height);display:grid;grid-template-columns:1fr 2fr 1fr;align-items:center;justify-items:center;background:#f5f6fa;z-index:2}
+.tabs-chrome .home-pill{background:white;border-radius:calc(8 * var(--chrome-dp));box-shadow:0 0.6cqw 1.2cqw #0003;width:100%;height:calc(32 * var(--chrome-dp));font-size:calc(14 * var(--chrome-dp));line-height:calc(20 * var(--chrome-dp));font-weight:600}
+.tabs-chrome .tab-count{display:grid;place-items:center;border:calc(2 * var(--chrome-dp)) solid currentColor;border-radius:50%;width:calc(24 * var(--chrome-dp));height:calc(24 * var(--chrome-dp));background:#ffffff80;font-size:calc(13 * var(--chrome-dp));line-height:1;font-weight:500}
+.tabs-chrome > button[data-action=back]{display:grid;place-items:center;width:100%;height:100%}
+.tabs-chrome > button[data-action=back] svg{width:calc(20 * var(--chrome-dp));height:calc(20 * var(--chrome-dp));stroke-width:2.4}
+.tabs-chrome .tab-count.two-digits{font-size:calc(11 * var(--chrome-dp))}
+.tabs-chrome .home-pill{position:relative;display:grid;place-items:center}
+.tabs-chrome .home-pill button{position:absolute;top:0;bottom:0}
+.tabs-chrome .address-input{left:0;width:66.666667%;border-radius:3.2cqw 0 0 3.2cqw}
+.tabs-chrome .address-tabs{right:0;width:33.333333%;border-radius:0 3.2cqw 3.2cqw 0}
+.phone-scene button:focus-visible{outline:0.6cqw solid #0085e8;outline-offset:-0.6cqw}
+
+.chrome-progress{position:absolute;left:0;right:0;bottom:0;height:calc(2 * var(--chrome-dp));pointer-events:none}
+.chrome-progress span{display:block;height:100%;width:var(--load-progress,0%);background:#007aff}

@@ -13,3 +13,9 @@ Desktop.ini
 
 # Local reference material
 ref/
+
+# Local frontend build dependencies
+node_modules/
+
+# Generated bilingual pages; edit src/pages and src/locales.
+/web/*.html

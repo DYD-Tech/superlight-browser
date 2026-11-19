@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>极轻浏览器 Android 主页</title>
+  <link rel="stylesheet" href="phone-scene.css">
+  <link rel="stylesheet" href="foundation-home.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; font-family: system-ui, sans-serif; }
+    .preview { container-type: inline-size; }
+    .phone { position: relative; width: 100%; height: 100dvh; overflow: hidden; }
+    .phone button { padding: 0; border: 0; color: inherit; }
+    .tabs-chrome button { background: transparent; }
+    .tabs-chrome svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+    .foundation-status { position: absolute; inset: 0 0 auto; padding: 16px 24px; display: flex; justify-content: space-between; color: #272b32; font-size: 15px; font-weight: 600; }
+    .foundation-status svg { width: 53px; height: 16px; }
+  </style>
+  <script src="language.js" defer></script>
+  <script src="foundation-home.js" defer></script>
+  <script src="phone-scene.js" defer></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const phone = document.querySelector('.phone');
+      phone.innerHTML = foundationHome + PhoneScene.toolbar();
+      localizePreview(phone);
+      phone.querySelector('.foundation-status').innerHTML = '<span>9:41</span><svg viewBox="0 0 53 16" fill="none"><path d="M2 13v-3m4 3V7m4 6V4m4 9V1M20 6a11 11 0 0 1 14 0m-11 3a7 7 0 0 1 8 0m-5 3a2 2 0 0 1 2 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="38" y="4" width="12" height="8" rx="2" stroke="currentColor"/><rect x="40" y="6" width="8" height="4" rx="1" fill="currentColor"/><path d="M52 7v2" stroke="currentColor"/></svg>';
+    });
+  </script>
+</head>
+<body>
+  <main class="preview"><div class="phone phone-scene" inert></div></main>
+</body>
+</html>

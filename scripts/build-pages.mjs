@@ -1,0 +1,42 @@
+import { readFile, writeFile } from "node:fs/promises";
+
+const root = new URL("../", import.meta.url);
+const read = path => readFile(new URL(path, root), "utf8");
+const escapeHtml = value => value.replace(/[&<>"']/g, character => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+})[character]);
+
+const languagePicker = await read("src/partials/language-picker.html");
+const translations = {
+  zh: JSON.parse(await read("src/locales/zh.json")),
+  en: JSON.parse(await read("src/locales/en.json")),
+};
+if (JSON.stringify(Object.keys(translations.zh).sort()) !== JSON.stringify(Object.keys(translations.en).sort())) {
+  throw new Error("Chinese and English translation keys must match.");
+}
+
+for (const page of ["index", "privacy", "terms"]) {
+  const template = (await read(`src/pages/${page}.html`))
+    .replaceAll("{{> language-picker}}", languagePicker);
+  for (const language of ["zh", "en"]) {
+    const values = {
+      page,
+      htmlLang: language === "zh" ? "zh-CN" : "en",
+      suffix: language === "zh" ? "" : ".en",
+      zhCurrent: language === "zh" ? 'aria-current="true"' : "",
+      enCurrent: language === "en" ? 'aria-current="true"' : "",
+    };
+    const html = template.replace(/{{([\w.]+)}}/g, (_, key) => {
+      if (key.startsWith("t.")) {
+        const value = translations[language][key.slice(2)];
+        if (typeof value !== "string") throw new Error(`Missing ${language} translation: ${key}`);
+        return escapeHtml(value);
+      }
+      if (!(key in values)) throw new Error(`Unknown template value: ${key}`);
+      return values[key];
+    });
+    if (html.includes("{{")) throw new Error(`Unresolved template in ${page}`);
+    await writeFile(new URL(`web/${page}${values.suffix}.html`, root), html);
+  }
+}
+console.log("Built 3 shared templates in Chinese and English.");
