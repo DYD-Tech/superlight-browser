@@ -4,14 +4,14 @@ Windows 上的全面屏极简浏览器：整窗是网页，悬浮球管其余的
 
 ## 下载
 
-首页可直接下载最新版 Windows 安装包（MSI）和 Android 安装包（APK）。发布记录分别在 [Windows Releases](https://github.com/DYD-Tech/superlight-browser/releases) 和 [Android Releases](https://github.com/DYD-Tech/superlight-browser-release-android/releases)。
+首页可直接下载最新版 Windows 安装包（MSI）和 Android 安装包（APK）。Windows 两边都走 GitHub。中文页的 Android 安装包走 [Gitee Releases](https://gitee.com/dyd-tech/superlight-browser-release-android/releases)，英文页仍走 [GitHub Android Releases](https://github.com/DYD-Tech/superlight-browser-release-android/releases)。Windows 发布记录在 [Windows Releases](https://github.com/DYD-Tech/superlight-browser/releases)。
 
 - Windows 10 / 11（64 位）和 Android 8.0 及以上
 - 需要已安装 [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)（多数电脑已有）
 
 ## 更新
 
-两端可在应用内检查更新。官网的下载链接直接指向各仓库最新正式发布中的固定附件。首页和安装区通过 GitHub API 读取版本号，接口不可用时仍显示安装包类型并保留下载按钮。
+两端可在应用内检查更新。Gitee 没有 GitHub 那种 `/releases/latest/download/文件名` 地址。中英文页的 Android 按钮先都写成 GitHub 的 latest 下载地址，保证没脚本时也能下到当前正式包。打开中文页后再向 Gitee 查询最新发行并改写链接。首页版本号：Windows 和英文 Android 读 GitHub API，中文 Android 读 Gitee API；接口不可用时仍显示安装包类型并保留 GitHub 下载按钮。
 
 ## 说明
 
@@ -42,7 +42,7 @@ GitHub Pages 的 Build and deployment / Source 选择 **GitHub Actions**。工�
 
 ## 中英文页面
 
-页面结构只维护 `src/pages/` 下的首页、隐私政策、使用条款三个模板；语言菜单共用 `src/partials/language-picker.html`。中文与英文文案分别保存在 `src/locales/zh.json` 和 `src/locales/en.json`，两份文案使用相同的键。模板用 `{{t.文案键}}` 引用文案，构建时自动进行 HTML 转义。
+页面结构只维护 `src/pages/` 下的首页、隐私政策、使用条款三个模板；语言菜单共用 `src/partials/language-picker.html`。中文与英文文案分别保存在 `src/locales/zh.json` 和 `src/locales/en.json`，两份文案使用相同的键。模板用 `{{t.文案键}}` 引用文案，构建时自动进行 HTML 转义。Android 下载地址也放在这对文案里（`index.android_apk_url`），中英文都先写 GitHub latest。中文页由 `web/assets/release-versions.js` 在能连上 Gitee 时改成最新发行附件，换标签不用改网站源文件。
 
 运行 `npm run build` 先生成中英文静态页面，再构建共享 CSS。构建使用 Node 自带的文件 API，不增加模板库依赖。缺少翻译或残留模板标记会中止构建。输出的 `web/*.html` 已忽略，请勿手动编辑；修改后的本地预览也需要重新构建。
 
