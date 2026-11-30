@@ -26,7 +26,6 @@
     .animate-float-desktop { animation: float-desktop 7s ease-in-out infinite; }
     .animate-float-mobile { animation: float-mobile 6.5s ease-in-out infinite; }
     .shadow-stage-desktop { box-shadow: 0 24px 60px -20px rgba(15, 23, 42, 0.18), 0 8px 24px -12px rgba(37, 99, 235, 0.14); }
-    .floating-dock-orb { box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.55); }
     .site-icon { flex-shrink: 0; vertical-align: middle; }
     #superlight-mobile-preview iframe { transform: scale(0.4111111111); }
     @media (min-width: 640px) { #superlight-mobile-preview iframe { transform: scale(0.5083333333); } }
@@ -189,21 +188,10 @@
             <div class="superlight-desktop-preview relative w-full max-w-[580px] rounded-2xl bg-white border border-slate-200/90 shadow-stage-desktop animate-float-desktop transition-all duration-300 hover:shadow-2xl" id="superlight-desktop-preview">
               <!-- Window Canvas: Zero Pixels Chrome, pure webpage viewport -->
               <div class="browser-window-canvas relative w-full aspect-[16/10.5] rounded-2xl overflow-hidden bg-slate-50 flex flex-col justify-between select-none">
-                <!-- Real UI Mockup Image Layer -->
-                <img alt="Superlight Browser Floating Desktop UI" class="absolute inset-0 w-full h-full object-cover object-left-top" src="assets/hero-desktop-preview.png">
-
-                <!-- Interactive Floating Orb (Signature Superlight Feature) -->
-                <div class="relative z-20 p-5 flex justify-end items-end w-full">
-                  <div class="group/orb cursor-pointer relative flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-tr from-blue-600 via-blue-500 to-sky-400 border-2 border-white floating-dock-orb transition-all duration-300 hover:scale-110 active:scale-95" title="{{t.index.superlight_dock_orb_gestures_and_tabs}}">
-                    <div class="w-6 h-6 rounded-full border border-white/50 bg-white/20 flex items-center justify-center">
-                      <span class="w-2 h-2 rounded-full bg-white shadow-xs"></span>
-                    </div>
-                    <!-- Tooltip -->
-                    <div class="absolute -top-9 right-0 bg-slate-900 text-white font-mono text-[11px] px-2.5 py-1 rounded-lg opacity-0 group-hover/orb:opacity-100 transition-opacity whitespace-nowrap shadow-md pointer-events-none">
-                      {{t.index.superlight_dock_orb}}
-                    </div>
-                  </div>
-                </div>
+                <!-- Rust UI Lab homepage -->
+                <iframe class="absolute inset-0 w-full h-full border-0 pointer-events-none"
+                  src="assets/desktop-home-preview/index.html"
+                  title="Superlight Browser · Windows" tabindex="-1"></iframe>
               </div>
             </div>
 

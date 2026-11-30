@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>新标签页</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="dlg.css">
+  <style>
+    html, body { background: var(--bg); color: var(--text); }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; }
+    html, body { height: 100%; margin: 0; overflow: hidden; }
+    .home-backdrop { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    /* Inset glass plate: thin wash rim + edge so it reads as buckled onto the window. */
+    .home-glass {
+      position: fixed; z-index: 1;
+      inset: 0px 0px;
+      border-radius: 4px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      -webkit-backdrop-filter: blur(28px) saturate(1.35);
+      backdrop-filter: blur(28px) saturate(1.35);
+      box-shadow:
+        var(--glass-shadow),
+        inset 0 1px 0 var(--glass-shine),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.10);
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .home-glass::before {
+      content: "";
+      position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background: linear-gradient(165deg,
+        rgba(255, 255, 255, 0.28) 0%,
+        rgba(255, 255, 255, 0.06) 28%,
+        transparent 52%);
+    }
+    .home-shell { position: relative; z-index: 2; height: 100%; overflow: hidden;
+      pointer-events: auto;
+      --home-pad-y: 40px;
+      --home-gap: 28px;
+      --home-search-h: 48px;
+      --home-cell-h: 95px;
+      --home-row-gap: 18px;
+      --home-grid-h: calc(2 * var(--home-cell-h) + var(--home-row-gap));
+      --home-ref-block: calc(var(--home-search-h) + var(--home-gap) + var(--home-cell-h));
+      --home-search-top: max(var(--home-pad-y),
+        calc((100% - var(--home-ref-block)) / 2)); }
+    .search-slot { position: absolute; left: 24px; right: 24px;
+      top: var(--home-search-top); display: flex; justify-content: center; z-index: 2; }
+    .links-panel { position: absolute; left: 0; right: 0;
+      top: calc(var(--home-search-top) + var(--home-search-h) + var(--home-gap));
+      padding: 0 24px; box-sizing: border-box; overflow: hidden; }
+    .grid-viewport { width: min(640px, 100%); margin: 0 auto; overflow: hidden;
+      padding-top: 4px; box-sizing: border-box;
+      touch-action: pan-y; cursor: default; }
+    .grid-viewport.can-page { cursor: grab; }
+    .grid-viewport.can-page.dragging { cursor: grabbing; touch-action: none; }
+    .grid-track { display: flex; will-change: transform;
+      transition: transform 0.32s cubic-bezier(0.25, 0.8, 0.25, 1); }
+    .grid-track.dragging { transition: none; }
+    .grid-page { flex: 0 0 100%; display: grid;
+      grid-template-columns: repeat(var(--grid-cols, 4), minmax(0, 1fr));
+      grid-auto-rows: var(--home-cell-h); align-content: start; align-items: stretch;
+      gap: var(--home-row-gap) 20px; box-sizing: border-box; }
+    .grid-pager { display: flex; justify-content: center; gap: 6px;
+      margin-top: 8px; min-height: 6px; }
+    .grid-pager[hidden] { display: none; }
+    .grid-dot { width: 6px; height: 6px; border-radius: 50%;
+      background: var(--line); opacity: 0.55; transition: opacity 0.15s, background 0.15s; }
+    .grid-dot.active { background: var(--accent); opacity: 1; }
+    form { position: relative; width: min(640px, 100%); }
+    input { width: 100%; box-sizing: border-box; padding: 15px 20px; border: 1px solid var(--line);
+      border-radius: 999px; background: var(--input); color: var(--text); font-size: 1rem;
+      outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+      box-shadow: 0 8px 22px rgba(20, 24, 40, 0.08); }
+    input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-fill); }
+    .suggest { position: absolute; left: 0; right: 0; top: calc(100% + 6px);
+      z-index: 30; max-height: min(360px, 42vh); overflow: auto;
+      padding: 6px; border-radius: 14px; background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 28px rgba(20, 24, 40, 0.14); }
+    .suggest[hidden] { display: none; }
+    .suggest-item { display: flex; flex-direction: column; gap: 2px;
+      padding: 9px 12px; border-radius: 10px; cursor: pointer;
+      min-width: 0; }
+    .suggest-item:hover, .suggest-item.active {
+      background: var(--surface-2, var(--accent-fill)); }
+    .suggest-item .t { color: var(--text); font-size: 0.92rem; line-height: 1.25;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .suggest-item .u { color: var(--dim); font-size: 0.78rem; line-height: 1.25;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cell { display: flex; flex-direction: column; align-items: center; gap: 8px;
+      padding: 4px 0; min-width: 0; height: 100%; box-sizing: border-box;
+      cursor: pointer; text-decoration: none; color: var(--dim); }
+    .cell .icon, .cell .plus { width: 50px; height: 50px; box-sizing: border-box; flex: none;
+      display: grid; place-items: center; position: relative; border-radius: 16px; overflow: hidden;
+      background: var(--input); border: 1px solid var(--line); box-shadow: 0 2px 8px rgba(0,0,0,.06);
+      transition: transform .12s, border-color .14s; }
+    .cell:hover .icon, .cell:hover .plus { transform: translateY(-2px); border-color: var(--accent); }
+    .cell:active .icon, .cell:active .plus { transform: scale(.97); }
+    .cell .letter, .cell img { grid-area: 1 / 1; }
+    .cell .letter { color: var(--accent); font-size: 18px; font-weight: 600; }
+    .cell img { width: 24px; height: 24px; object-fit: contain; border-radius: 20%; pointer-events: none; }
+    .cell img[src^="data:image/svg+xml"] { width: 26px; height: 26px; border-radius: 0; }
+    .cell .icon.has-image .letter, [hidden] { display: none !important; }
+    .cell > span:last-child:not(.plus) { max-width: 100%; padding: 0 4px; box-sizing: border-box;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; line-height: 1.45; }
+    .cell .plus { background: transparent; border-style: dashed; box-shadow: none; font-size: 24px; }
+    .homelink-menu { position: fixed; z-index: 200;
+      min-width: 120px; padding: 4px;
+      border-radius: 10px; background: var(--card);
+      border: 1px solid var(--line); display: flex; flex-direction: column;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18); }
+    .homelink-menu .item { padding: 7px 12px; border-radius: 6px;
+      color: var(--text); font-size: 0.86rem; cursor: pointer;
+      user-select: none; }
+    .homelink-menu .item:hover { background: var(--surface-2, var(--accent-fill)); }
+  </style>
+  <link rel="stylesheet" href="home-bg.css">
+</head>
+<body>
+  <div class="home-backdrop" aria-hidden="true"></div>
+  <div class="home-shell">
+    <div class="search-slot">
+      <form id="go">
+        <input id="q" type="search" placeholder="" autofocus autocomplete="off">
+        <div id="suggest" class="suggest" hidden role="listbox"></div>
+      </form>
+    </div>
+    <div class="links-panel" id="links-panel">
+      <div class="grid-viewport" id="grid-viewport">
+        <div class="grid-track" id="grid-track">
+          <div class="grid-source" id="grid-source"></div>
+        </div>
+      </div>
+      <div class="grid-pager" id="grid-pager" hidden></div>
+    </div>
+  </div>
+  <script src="strings.js"></script>
+  <script src="home.init.js"></script>
+  <script src="home-link-dialog.js"></script>
+  <script>
+    var HOME_INIT = (window.__slInit && window.__slInit.home) || { Links: [], Glass: false, Tips: [] };
+
+    // 图标默认 hidden：没抓到就只露字母。后台抓完、页面再次显示（pageshow）时重试一轮，
+    // 抓到了在 onload 里才盖上字母，避免「先字母后图标」闪一下。
+    window.__slRetryIcons = function () {
+      document.querySelectorAll("a.cell .icon img").forEach(function (img) {
+        var base = (img.getAttribute("data-src") || "").split("?")[0];
+        // data-src 只装「要联网才拿得到」的地址；随包图标是 data: 地址，留空 ⇒ 不参与重试
+        // （拼上 ?t= 会改坏 base64，图标会整个退成字母）。
+        if (!base) { return; }
+        img.hidden = true;
+        img.src = base + "?t=" + Date.now();
+      });
+    };
+    window.addEventListener("pageshow", function () { window.__slRetryIcons(); });
+
+    (function mountHomeCells() {
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" })[c];
+        });
+      }
+      if (HOME_INIT.Glass) {
+        var glass = document.createElement("div");
+        glass.className = "home-glass";
+        glass.setAttribute("aria-hidden", "true");
+        document.body.insertBefore(glass, document.querySelector(".home-shell"));
+      }
+      var links = Array.isArray(HOME_INIT.Links) ? HOME_INIT.Links : [];
+      var html = "";
+      links.forEach(function (l) {
+        var retrySrc = l.Icon && l.Icon.indexOf("data:") !== 0 ? l.Icon : "";
+        var icon = l.Icon ? '<img hidden data-src="' + escapeHtml(retrySrc) + '" src="' + escapeHtml(l.Icon) + '" alt=""'
+          + ' onload="this.hidden=false;this.parentElement.classList.add(\'has-image\')"'
+          + ' onerror="this.hidden=true;this.parentElement.classList.remove(\'has-image\')"/>' : "";
+        html += '<a class="cell" data-url="' + escapeHtml(l.Url) + '" data-id="' + escapeHtml(l.Id)
+          + '" data-title="' + escapeHtml(l.Title) + '"><span class="icon" aria-hidden="true">'
+          + '<span class="letter">' + escapeHtml(l.Letter) + '</span>' + icon + '</span>'
+          + '<span>' + escapeHtml(l.Title) + '</span></a>';
+      });
+      html += '<div class="cell add"><span class="plus">+</span></div>';
+      document.getElementById("grid-source").innerHTML = html;
+    })();
+
+    (function initHomeSuggest() {
+      var form = document.getElementById("go");
+      var q = document.getElementById("q");
+      var tips = Array.isArray(HOME_INIT.Tips) ? HOME_INIT.Tips : [];
+      if (q && tips.length) {
+        q.placeholder = tips[Math.floor(Math.random() * tips.length)];
+      }
+      var box = document.getElementById("suggest");
+      var items = [];
+      var sel = -1;
+      var timer = 0;
+      function post(msg) {
+        try { window.chrome.webview.postMessage(msg); } catch (e) {}
+      }
+      function queryText() {
+        var text = q.value || "";
+        if (q.selectionStart === 0 && q.selectionEnd === text.length && text.length > 0) {
+          return "";
+        }
+        return text;
+      }
+      function hide() {
+        box.hidden = true;
+        box.innerHTML = "";
+        items = [];
+        sel = -1;
+      }
+      function render() {
+        if (!items.length) {
+          hide();
+          return;
+        }
+        box.hidden = false;
+        box.innerHTML = "";
+        items.forEach(function (it, i) {
+          var row = document.createElement("div");
+          row.className = "suggest-item" + (i === sel ? " active" : "");
+          row.setAttribute("role", "option");
+          var t = document.createElement("span");
+          t.className = "t";
+          t.textContent = it.title || it.url || "";
+          var u = document.createElement("span");
+          u.className = "u";
+          u.textContent = it.url || "";
+          row.appendChild(t);
+          row.appendChild(u);
+          row.onmousedown = function (e) {
+            e.preventDefault();
+            goUrl(it.url || "");
+          };
+          box.appendChild(row);
+        });
+      }
+      function applySel() {
+        if (sel < 0 || sel >= items.length) {
+          return;
+        }
+        var url = items[sel].url || "";
+        q.value = url;
+        try { q.setSelectionRange(url.length, url.length); } catch (e) {}
+        render();
+      }
+      function goUrl(url) {
+        hide();
+        post("go:" + (url || ""));
+      }
+      function request(fromTyping) {
+        post((fromTyping ? "suggestquery:" : "suggestfocus:") + queryText());
+      }
+      try {
+        window.chrome.webview.addEventListener("message", function (e) {
+          var data = e.data;
+          if (typeof data === "string") {
+            try { data = JSON.parse(data); } catch (err) { return; }
+          }
+          if (!data || data.type !== "suggest" || !Array.isArray(data.items)) {
+            return;
+          }
+          items = data.items;
+          sel = -1;
+          render();
+        });
+      } catch (e) {}
+      q.addEventListener("input", function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () { request(true); }, 40);
+      });
+      // Only open suggestions on click / typing — not on autofocus when the tab opens.
+      q.addEventListener("click", function () { request(false); });
+      q.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") {
+          if (!box.hidden) {
+            e.preventDefault();
+            hide();
+          }
+          return;
+        }
+        if (box.hidden || !items.length) {
+          return;
+        }
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          sel = sel < 0 ? 0 : (sel + 1) % items.length;
+          applySel();
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          sel = sel < 0 ? items.length - 1 : (sel - 1 + items.length) % items.length;
+          applySel();
+        } else if (e.key === "Tab" && sel >= 0) {
+          e.preventDefault();
+          q.value = items[sel].url || "";
+          request(true);
+        }
+      });
+      form.onsubmit = function (e) {
+        e.preventDefault();
+        goUrl(q.value || "");
+      };
+      document.addEventListener("click", function (e) {
+        if (!box.hidden && e.target !== q && !box.contains(e.target)) {
+          hide();
+        }
+      });
+    })();
+
+    (function initHomeGridPager() {
+      var ROWS = 2;
+      var CELL_MIN = 96;
+      var COL_GAP = 20;
+      var panel = document.getElementById("links-panel");
+      var viewport = document.getElementById("grid-viewport");
+      var track = document.getElementById("grid-track");
+      var pager = document.getElementById("grid-pager");
+      var source = document.getElementById("grid-source");
+      var cells = Array.from(source.querySelectorAll(".cell"));
+      source.remove();
+      var pageIndex = 0;
+      var pageCount = 1;
+      var wheelLock = false;
+      var drag = { active: false, startX: 0, startY: 0, deltaX: 0, locked: null, suppressClick: false };
+
+      function colsForWidth(width) {
+        return Math.max(1, Math.floor((width + COL_GAP) / (CELL_MIN + COL_GAP)));
+      }
+
+      function wireCell(cell) {
+        if (cell.dataset.wired) { return; }
+        cell.dataset.wired = "1";
+        if (cell.getAttribute("data-url")) {
+          cell.addEventListener("click", function (e) {
+            if (drag.suppressClick) {
+              e.preventDefault();
+              drag.suppressClick = false;
+              return;
+            }
+            e.preventDefault();
+            window.chrome.webview.postMessage("go:" + cell.getAttribute("data-url"));
+          });
+        } else if (cell.classList.contains("add") || cell.classList.contains("empty")) {
+          cell.addEventListener("click", function (e) {
+            if (drag.suppressClick) {
+              e.preventDefault();
+              drag.suppressClick = false;
+              return;
+            }
+            e.preventDefault();
+            window.__slHomeLinkDialog("", "", "");
+          });
+        }
+        if (cell.getAttribute("data-id")) {
+          cell.addEventListener("contextmenu", function (e) {
+            e.preventDefault();
+            showHomeLinkMenu(
+              e.clientX, e.clientY,
+              cell.getAttribute("data-id"),
+              cell.getAttribute("data-title") || "",
+              cell.getAttribute("data-url"));
+          });
+        }
+      }
+
+      function buildPages() {
+        var width = viewport.clientWidth;
+        if (width <= 0) { return; }
+        var cols = colsForWidth(width);
+        var perPage = cols * ROWS;
+        var pages = [];
+        for (var i = 0; i < cells.length; i += perPage) {
+          pages.push(cells.slice(i, i + perPage));
+        }
+        if (pages.length === 0) {
+          pages.push([]);
+        }
+        pageCount = pages.length;
+        pageIndex = Math.min(pageIndex, pageCount - 1);
+        viewport.classList.toggle("can-page", pageCount > 1);
+        track.innerHTML = "";
+        pages.forEach(function (pageCells) {
+          var page = document.createElement("div");
+          page.className = "grid-page";
+          page.style.setProperty("--grid-cols", String(cols));
+          pageCells.forEach(function (cell) {
+            page.appendChild(cell);
+            wireCell(cell);
+          });
+          track.appendChild(page);
+        });
+        pager.innerHTML = "";
+        if (pageCount > 1) {
+          pager.hidden = false;
+          for (var p = 0; p < pageCount; p++) {
+            var dot = document.createElement("span");
+            dot.className = "grid-dot" + (p === pageIndex ? " active" : "");
+            dot.setAttribute("aria-hidden", "true");
+            pager.appendChild(dot);
+          }
+        } else {
+          pager.hidden = true;
+        }
+        goToPage(pageIndex, false);
+      }
+
+      function updateDots() {
+        var dots = pager.querySelectorAll(".grid-dot");
+        for (var i = 0; i < dots.length; i++) {
+          dots[i].classList.toggle("active", i === pageIndex);
+        }
+      }
+
+      function goToPage(index, animate) {
+        pageIndex = Math.max(0, Math.min(pageCount - 1, index));
+        var width = viewport.clientWidth;
+        track.style.transform = "translateX(" + (-pageIndex * width) + "px)";
+        updateDots();
+      }
+
+      function setTrackDrag(dx) {
+        var width = viewport.clientWidth;
+        var base = -pageIndex * width;
+        var min = -(pageCount - 1) * width;
+        var max = 0;
+        var x = base + dx;
+        if (x > max) { x = max + (x - max) * 0.22; }
+        else if (x < min) { x = min + (x - min) * 0.22; }
+        track.style.transform = "translateX(" + x + "px)";
+      }
+
+      viewport.addEventListener("pointerdown", function (e) {
+        if (pageCount <= 1 || e.button > 0) { return; }
+        drag.active = true;
+        drag.startX = e.clientX;
+        drag.startY = e.clientY;
+        drag.deltaX = 0;
+        drag.locked = null;
+        drag.suppressClick = false;
+      });
+      viewport.addEventListener("pointermove", function (e) {
+        if (!drag.active) { return; }
+        var dx = e.clientX - drag.startX;
+        var dy = e.clientY - drag.startY;
+        if (drag.locked === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+          drag.locked = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+          if (drag.locked === "x") {
+            track.classList.add("dragging");
+            viewport.classList.add("dragging");
+            viewport.setPointerCapture(e.pointerId);
+          }
+        }
+        if (drag.locked === "x") {
+          e.preventDefault();
+          drag.deltaX = dx;
+          setTrackDrag(dx);
+        }
+      });
+      function endDrag(e) {
+        if (!drag.active) { return; }
+        if (drag.locked === "x") {
+          var threshold = Math.max(48, viewport.clientWidth * 0.16);
+          if (drag.deltaX < -threshold) { goToPage(pageIndex + 1); }
+          else if (drag.deltaX > threshold) { goToPage(pageIndex - 1); }
+          else { goToPage(pageIndex); }
+          if (Math.abs(drag.deltaX) > 6) { drag.suppressClick = true; }
+          track.classList.remove("dragging");
+          viewport.classList.remove("dragging");
+          try { viewport.releasePointerCapture(e.pointerId); } catch (ignore) {}
+        }
+        drag.active = false;
+        drag.locked = null;
+      }
+      viewport.addEventListener("pointerup", endDrag);
+      viewport.addEventListener("pointercancel", endDrag);
+      panel.addEventListener("wheel", function (e) {
+        if (pageCount <= 1 || wheelLock) { return; }
+        var delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+        if (!delta) { return; }
+        e.preventDefault();
+        wheelLock = true;
+        setTimeout(function () { wheelLock = false; }, 320);
+        if (delta > 0) { goToPage(pageIndex + 1); }
+        else { goToPage(pageIndex - 1); }
+      }, { passive: false });
+
+      buildPages();
+      if (typeof ResizeObserver !== "undefined") {
+        var ro = new ResizeObserver(function () {
+          var oldPage = pageIndex;
+          buildPages();
+          goToPage(oldPage, false);
+        });
+        ro.observe(viewport);
+      } else {
+        window.addEventListener("resize", function () {
+          var oldPage = pageIndex;
+          buildPages();
+          goToPage(oldPage, false);
+        });
+      }
+    })();
+
+    document.addEventListener("click", closeContextMenu);
+    document.addEventListener("contextmenu", function (e) {
+      if (!e.target || !e.target.closest || !e.target.closest(".cell")) {
+        closeContextMenu();
+      }
+    });
+    function closeContextMenu() {
+      var el = document.getElementById("homelink-menu");
+      if (el) { el.remove(); }
+    }
+    function showHomeLinkMenu(x, y, id, title, url) {
+      closeContextMenu();
+      var menu = document.createElement("div");
+      menu.id = "homelink-menu";
+      menu.className = "homelink-menu";
+      menu.style.left = x + "px";
+      menu.style.top = y + "px";
+      menu.innerHTML = "<div class=\"item\" data-action=\"edit\">编辑</div>"
+        + "<div class=\"item\" data-action=\"delete\">删除</div>";
+      document.body.appendChild(menu);
+      var editEl = menu.querySelector("[data-action=\"edit\"]");
+      var deleteEl = menu.querySelector("[data-action=\"delete\"]");
+      editEl.addEventListener("click", function () {
+        closeContextMenu();
+        window.__slHomeLinkDialog(id, title || "", url || "");
+      });
+      deleteEl.addEventListener("click", function () {
+        window.chrome.webview.postMessage("homelink-delete:" + id);
+        closeContextMenu();
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+window.__slStrings = {"homeLinkCancel":"取消","homeLinkDelete":"删除","homeLinkEdit":"编辑","homeLinkFieldTitle":"标题（可选）","homeLinkFieldUrl":"链接","homeLinkOk":"添加","homeLinkSave":"保存","homeLinkTitle":"添加快捷方式","homeLinkTitlePlaceholder":"例如：知乎","homeLinkType":"类型","homeLinkTypeCustom":"自定义","homeLinkUrlPlaceholder":"https://zhuanlan.zhihu.com","homeLinksEmpty":"还没有快捷方式，点击下方按钮添加。","vaultTabNotes":"笔记","vaultTabReading":"阅读"};
+window.SL = key => window.__slStrings[key] ?? "";
