@@ -125,7 +125,7 @@
   <div class="home-shell">
     <div class="search-slot">
       <form id="go">
-        <input id="q" type="search" placeholder="" autofocus autocomplete="off">
+        <input id="q" type="search" placeholder="" disabled>
         <div id="suggest" class="suggest" hidden role="listbox"></div>
       </form>
     </div>
@@ -273,7 +273,6 @@
         clearTimeout(timer);
         timer = setTimeout(function () { request(true); }, 40);
       });
-      // Only open suggestions on click / typing — not on autofocus when the tab opens.
       q.addEventListener("click", function () { request(false); });
       q.addEventListener("keydown", function (e) {
         if (e.key === "Escape") {
