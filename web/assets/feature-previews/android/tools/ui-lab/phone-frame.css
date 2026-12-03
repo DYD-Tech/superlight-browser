@@ -1,0 +1,28 @@
+/* The frame occupies its scaled size. The device and iframe keep their layout sizes. */
+.phone-frame {
+  --phone-bezel: 8px;
+  box-sizing: border-box;
+  position: relative;
+  inline-size: min(100%, var(--phone-display-width, 360px));
+  aspect-ratio: var(--phone-ratio);
+  overflow: hidden;
+  border-radius: calc(28px * var(--phone-scale, 1));
+  background: #171b25;
+  box-shadow: 0 12px 28px #17203326;
+}
+.phone-frame__device {
+  position: absolute;
+  inset: 0 auto auto 0;
+  inline-size: max-content;
+  padding: var(--phone-bezel);
+  border-radius: 28px;
+  background: #171b25;
+  transform: scale(var(--phone-scale, 1));
+  transform-origin: top left;
+}
+.phone-frame__device iframe {
+  display: block;
+  border: 0;
+  border-radius: 20px;
+  background: #f1f1f5;
+}

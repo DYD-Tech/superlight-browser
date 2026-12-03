@@ -1,0 +1,11 @@
+:root { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17191d; --grouped-bg: #17191d;
+  --surface: #22252b; --card: #22252b; --row-bg: #22252b;
+  --text: #e8eaf0; --dim: #adb2bf; --secondary: #adb2bf; --ov: #c4c9d3;
+  --chip: #30343c; --separator: #41454e; --outline: #9096a2;
+  --accent: #007aff; --on-accent: #fff; --action: #007aff;
+  --danger: #ff918a; --saved: #74d9a1;
+  --row-hover: rgba(255,255,255,.06); --settings-side-sel: #263b55;
+}

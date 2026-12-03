@@ -1,0 +1,30 @@
+/* 主题 → 页面 → 版本：实验室外壳不改变手机内部布局。 */
+.lab-workspace{margin:0 0 12px}
+.theme-choices{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 26px}
+.theme-choices button{min-width:180px;text-align:left;padding:17px 20px;border:1px solid #d7ddd9;border-radius:12px;background:#f5f6f8;display:grid;gap:7px}
+.theme-choices button span{font-size:14px;font-weight:650}
+.theme-choices button small{font-size:11px;color:#78817b}
+.theme-choices button[aria-pressed=true]{background:#fff;border-color:#627e70;box-shadow:0 3px 12px #344c3810}
+.theme-choices button[aria-pressed=true] span{color:#355f48}
+.page-choices{display:grid;gap:12px;border-bottom:1px solid #d6dcd7;margin-bottom:24px;padding-bottom:12px}
+.lab-page-group{display:grid;gap:6px}
+.lab-page-group h3{margin:0;font-size:11px;font-weight:650;color:#63716a}
+.lab-page-group>div{display:flex;gap:6px;flex-wrap:wrap}
+.page-choices a{padding:5px 10px;border-radius:7px;color:#617168}
+.page-choices a[aria-current]{color:#283b30;background:#e7eee9;font-weight:650}
+.lab-language{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:12px;white-space:nowrap}
+.lab-language select{max-width:100%;font:inherit}
+@media(max-width:600px){.lab-language span,.lab-header:has(.lab-language) .local-badge{display:none}}
+.comparison-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:20px}
+.comparison-heading h2{font-size:18px;font-weight:600;margin:0 0 7px}
+.comparison-heading p{font-size:12px;color:#778079;margin:0}
+.reference-toggle{font-size:12px;color:#59665d;display:flex;align-items:center;gap:7px;cursor:pointer}
+.reference-toggle input{accent-color:#446b55;width:15px;height:15px}
+.revision-empty{order:2;width:280px;max-width:100%;margin-top:79px;min-height:230px;padding:35px 22px;border:1px dashed #c9d2cc;border-radius:20px;color:#7d8980;text-align:center}
+.empty-mark{font-size:26px;color:#9ba79d}
+.revision-empty h2{font-size:14px;color:#53675a;font-weight:550;margin:18px 0 12px}
+.revision-empty p{font-size:12px;line-height:1.9;margin:0 0 20px}
+.revision-empty small{font-size:10px;color:#8c978e}
+@media(max-width:600px){.theme-choices{gap:8px}.theme-choices button{min-width:0;flex:1;padding:13px 10px}.theme-choices button small{font-size:10px}.comparison-heading{align-items:flex-start;flex-direction:column;gap:12px}.revision-empty{margin-top:0}.lab-header nav{margin-left:auto}}
+
+.lab-backdrop .device{width:100vw;max-width:none;margin:0;border:0;padding:0;border-radius:0;box-shadow:none}.lab-backdrop .phone{height:100vh;border-radius:0}

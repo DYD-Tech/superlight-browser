@@ -1,0 +1,2 @@
+window.__slStrings = {"homeLinkCancel":"Cancel","homeLinkDelete":"Delete","homeLinkEdit":"Edit","homeLinkFieldTitle":"Title (optional)","homeLinkFieldUrl":"Link","homeLinkOk":"Add","homeLinkSave":"Save","homeLinkTitle":"Add shortcut","homeLinkTitlePlaceholder":"e.g. Zhihu","homeLinkType":"Type","homeLinkTypeCustom":"Custom","homeLinkUrlPlaceholder":"https://example.com","homeLinksEmpty":"No shortcuts yet. Add one below.","vaultTabNotes":"Notes","vaultTabReading":"Reading"};
+window.SL = key => window.__slStrings[key] ?? "";

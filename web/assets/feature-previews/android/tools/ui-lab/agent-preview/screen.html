@@ -1,0 +1,124 @@
+<!-- Generated from the Android agent assets by sync.mjs. -->
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <base href="../../../app/src/main/assets/agent/">
+  <script>
+    const agentPreviewLanguage = /^en(?:-|$)/i.test(new URLSearchParams(location.search).get("lang") || "") ? "en" : "zh";
+    window.agentPreviewUi = {"zh":{"lang":"zh","pageTitle":"智能助手","s":{"pageTitle":"智能助手","statusConnecting":"连接中…","chatListAria":"对话列表","newChatAria":"新对话","closeChatListAria":"关闭对话列表","emptyPromptTitle":"想完成什么任务？","suggestSummarize":"整理网页到笔记","chatListTitle":"对话列表","drawerSettingsAria":"助手设置","bindGroupAria":"绑定目标","bindWebKind":"网页","bindNoteKind":"笔记","bindLightAppKind":"轻应用","bindWebDefault":"绑定网页","bindNoteDefault":"绑定笔记","modelPickerAria":"选择模型","inputPlaceholder":"描述你想完成的任务…","sendAria":"发送","stopAria":"停止","statusIdle":"待命","statusWorking":"工作中","statusOff":"未开启","statusUnconfigured":"未配置","statusNeedConnect":"待连接","emptyConnectTitle":"连接 Puter 账号后即可使用 Puter 模型","statusBridgeNotReady":"桥未就绪","statusError":"异常","copy":"复制","durationPrefix":"用时 ","unitMs":" 毫秒","unitSec":" 秒","stateSent":"已发送","clockJustNow":"刚刚","workingEllipsis":"工作中…","inProgressEllipsis":"进行中…","reasoningPanel":"思考过程","stepsPanel":"执行步骤","incomplete":"未完成","userScripts":"用户脚本","previewLightApp":"预览轻应用","lightAppUnchanged":"本轮没有修改轻应用文件。","reviewScript":"查看脚本","stepCount":"%d 个步骤","recorded":"已记录","streamTruncated":"（流式连接中断，上文可能不完整，可再发一条让我继续。）","stateDone":"完成","stateStopped":"已停止","stateMaybeIncomplete":"可能不完整","toolDefault":"工具","toolRunning":"执行中…","toolFailed":"失败","toolOk":"完成","unbound":"不绑定","configEnableAgent":"请先在设置 › AI 里打开 Agent。","configFillAgent":"请先在设置 › AI › 智能助手里补齐：%s。","configNeedsPuterSignIn":"请先在设置 › AI › 智能助手里连接 Puter 账号。","configPuterSignInHint":"请连接你的 Puter 账号。","configPuterConnectBtn":"连接账号","configPuterTokenMissing":"登录完成，但未拿到可用凭据，请再点一次连接账号。","configBridgeRetry":"无法连接宿主，请关闭后重试。","configBridgeReopen":"桥未就绪，请关闭助手标签后重新打开。","configLabelApi":"API 接口","configLabelModel":"模型 ID","configLabelKey":"API 密钥","taskStoppedText":"任务已停止。","taskInterrupted":"上次任务已中断。","switchChatWhenIdle":"任务完成后可切换对话。","noChatsYet":"还没有对话","deleteChatAria":"删除对话：%s","confirmDeleteChat":"删除这段对话？","suggestTaskText":"把当前网页的要点整理到绑定的笔记。","webviewTooOld":"请更新 Android System WebView 后重试。"}},"en":{"lang":"en","pageTitle":"Agent","s":{"pageTitle":"Agent","statusConnecting":"Connecting…","chatListAria":"Chats","newChatAria":"New chat","closeChatListAria":"Close chat list","emptyPromptTitle":"What do you want to do?","suggestSummarize":"Summarize page into note","chatListTitle":"Chats","drawerSettingsAria":"Agent settings","bindGroupAria":"Binding targets","bindWebKind":"Page","bindNoteKind":"Notes","bindLightAppKind":"LightApps","bindWebDefault":"Bind page","bindNoteDefault":"Bind note","modelPickerAria":"Choose model","inputPlaceholder":"Describe what you want done…","sendAria":"Send","stopAria":"Stop","statusIdle":"Idle","statusWorking":"Working","statusOff":"Off","statusUnconfigured":"Not configured","statusNeedConnect":"Connect account","emptyConnectTitle":"Connect your Puter account to use Puter models","statusBridgeNotReady":"Bridge not ready","statusError":"Error","copy":"Copy","durationPrefix":"Took ","unitMs":" ms","unitSec":" s","stateSent":"Sent","clockJustNow":"Just now","workingEllipsis":"Working…","inProgressEllipsis":"In progress…","reasoningPanel":"Reasoning","stepsPanel":"Steps","incomplete":"Incomplete","userScripts":"User scripts","previewLightApp":"Preview LightApp","lightAppUnchanged":"No LightApp files were changed in this turn.","reviewScript":"Review script","stepCount":"%d steps","recorded":"Recorded","streamTruncated":"(The stream was interrupted. The reply may be incomplete—send another message to continue.)","stateDone":"Done","stateStopped":"Stopped","stateMaybeIncomplete":"May be incomplete","toolDefault":"Tool","toolRunning":"Running…","toolFailed":"Failed","toolOk":"Done","unbound":"Not bound","configEnableAgent":"Turn on Agent under Settings › AI first.","configFillAgent":"Finish this under Settings › AI › Agent: %s.","configNeedsPuterSignIn":"Connect your Puter account under Settings › AI › Agent.","configPuterSignInHint":"Connect your Puter account.","configPuterConnectBtn":"Connect account","configPuterTokenMissing":"Signed in, but no usable credential was received. Tap Connect again.","configBridgeRetry":"Couldn't reach the app. Close this tab and open Agent again.","configBridgeReopen":"Bridge not ready. Close the Agent tab and open it again.","configLabelApi":"API endpoint","configLabelModel":"Model ID","configLabelKey":"API key","taskStoppedText":"Task stopped.","taskInterrupted":"The last task was interrupted.","switchChatWhenIdle":"Switch chats after the task finishes.","noChatsYet":"No chats yet","deleteChatAria":"Delete chat: %s","confirmDeleteChat":"Delete this chat?","suggestTaskText":"Summarize the bound page into the bound note.","webviewTooOld":"Update Android System WebView and try again."}}}[agentPreviewLanguage];
+  </script>
+  <script src="../../../../../tools/ui-lab/agent-preview/demo.js"></script>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"/>
+  <title></title>
+  <link rel="stylesheet" href="../app-theme.css"/>
+  <link rel="stylesheet" href="agent.css?v=36"/>
+  <link rel="stylesheet" href="conversation.css?v=46"/>
+  <script src="../note-editor/note-editor.min.js"></script>
+  <script src="agent-i18n.js?v=2"></script>
+</head>
+<body class="proposal">
+  <header class="top">
+    <div class="top-row">
+      <div class="top-leading">
+        <button type="button" id="chat-list" class="circle-icon-btn" data-sl-i18n="chatListAria" data-sl-i18n-attr="aria-label" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+        </button>
+        <h1></h1>
+        <button type="button" class="sub status-line" id="status" data-sl-i18n="statusConnecting" data-sl-i18n-attr="aria-label" aria-haspopup="listbox"></button>
+      </div>
+      <button type="button" id="btn-clear-chat" class="circle-icon-btn" data-sl-i18n="newChatAria" data-sl-i18n-attr="aria-label">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 4H7a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-5M12 11l7.2-7.2a1.6 1.6 0 0 1 2.2 2.2L14.2 13.2l-3.2.8z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+  <main id="stream" class="stream" aria-live="polite"></main>
+  <section class="empty-prompt"><h2 data-sl-i18n="emptyPromptTitle"></h2><button id="suggest" data-sl-i18n="suggestSummarize"></button></section>
+  <dialog id="chats" class="conversation-drawer" aria-labelledby="chats-title">
+    <div class="drawer-shell" data-drawer-dismiss>
+      <aside class="drawer-panel" role="document">
+        <header><strong id="chats-title" data-sl-i18n="chatListTitle"></strong><button type="button" data-sl-i18n="closeChatListAria" data-sl-i18n-attr="aria-label" id="close-chats">×</button></header>
+        <div class="drawer-scroll"><div id="chat-items"></div></div>
+        <footer class="drawer-footer">
+          <button type="button" id="agent-settings" class="drawer-settings-btn" data-sl-i18n="drawerSettingsAria" data-sl-i18n-attr="aria-label">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </footer>
+      </aside>
+    </div>
+  </dialog>
+  <footer class="composer-dock">
+    <div class="bind-row" role="group" data-sl-i18n="bindGroupAria" data-sl-i18n-attr="aria-label">
+      <button type="button" id="bind-web-chip" class="bind-capsule bind-capsule--web" aria-haspopup="listbox">
+        <span class="bind-capsule-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20"/>
+            <path d="M12 2a14.5 14.5 0 0 1 0 20 14.5 14.5 0 0 1 0-20"/>
+          </svg>
+        </span>
+        <span class="bind-capsule-text">
+          <span class="bind-capsule-kind" data-sl-i18n="bindWebKind"></span>
+          <span class="bind-capsule-sep" aria-hidden="true">·</span>
+          <span id="bind-web-title" class="bind-capsule-title" data-sl-i18n="bindWebDefault"></span>
+        </span>
+        <span class="bind-capsule-chev" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
+      </button>
+      <button type="button" id="bind-note-chip" class="bind-capsule bind-capsule--note" aria-haspopup="listbox">
+        <span class="bind-capsule-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+            <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+          </svg>
+        </span>
+        <span class="bind-capsule-text">
+          <span class="bind-capsule-kind" data-sl-i18n="bindNoteKind"></span>
+          <span class="bind-capsule-sep" aria-hidden="true">·</span>
+          <span id="bind-note-title" class="bind-capsule-title" data-sl-i18n="bindNoteDefault"></span>
+        </span>
+        <span class="bind-capsule-chev" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
+      </button>
+      <button type="button" id="bind-lightapp-chip" class="bind-capsule bind-capsule--lightapp" aria-haspopup="dialog" hidden>
+        <span class="bind-capsule-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+        </span>
+        <span class="bind-capsule-text">
+          <span class="bind-capsule-kind" data-sl-i18n="bindLightAppKind"></span>
+          <span class="bind-capsule-sep" aria-hidden="true">·</span>
+          <span id="bind-lightapp-title" class="bind-capsule-title"></span>
+        </span>
+        <span class="bind-capsule-chev" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
+      </button>
+    </div>
+    <div class="composer">
+    <div class="composer-input-row">
+      <textarea id="input" rows="2" data-sl-i18n="inputPlaceholder" data-sl-i18n-attr="placeholder"></textarea>
+      <button type="button" id="btn-action" class="composer-action mode-send" disabled data-sl-i18n="sendAria" data-sl-i18n-attr="aria-label">
+        <svg class="ico-send" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path fill="currentColor" d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/>
+        </svg>
+        <svg class="ico-stop" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path fill="currentColor" d="M7 7h10v10H7z"/>
+        </svg>
+      </button>
+    </div>
+    </div>
+  </footer>
+  <script src="conversations.js?v=37"></script>
+  <script src="agent.js?v=47"></script>
+</body>
+</html>

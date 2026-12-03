@@ -273,6 +273,7 @@
         clearTimeout(timer);
         timer = setTimeout(function () { request(true); }, 40);
       });
+      // Only open suggestions on click / typing — not on autofocus when the tab opens.
       q.addEventListener("click", function () { request(false); });
       q.addEventListener("keydown", function (e) {
         if (e.key === "Escape") {

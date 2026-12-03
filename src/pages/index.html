@@ -14,6 +14,7 @@
   <link rel="preload" href="assets/fonts/geist-5.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/feature-gallery.css">
   <style>
     html, body { margin: 0; padding: 0; }
     body { overscroll-behavior: none; }
@@ -40,7 +41,7 @@
       .site-footer__copyright { order: 1; width: 100%; border-top: 1px solid #e2e8f0; padding-top: 1rem; }
     }
     [data-release-version] { display: inline-block; min-inline-size: 9ch; block-size: 1lh; vertical-align: top; white-space: pre; }
-    #features, #philosophy, #download, #changelog { scroll-margin-top: 6rem; }
+    #features, #product-features, #philosophy, #download, #changelog { scroll-margin-top: 6rem; }
     .site-footer__layout { display: grid; grid-template-columns: auto 1fr; }
     .site-footer__content { justify-content: flex-end; }
     .site-footer__legal { display: flex; gap: 1.5rem; flex-basis: 100%; justify-content: flex-end; }
@@ -78,14 +79,14 @@
   <header class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200/80">
     <div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-6">
       <div class="flex items-center gap-8">
-        <a class="flex items-center gap-3 group" href="#features">
-          <img src="assets/brand-logo.png" alt="Superlight" class="w-8 h-8 rounded-lg shadow-sm object-contain">
+        <a class="flex items-center gap-3 group" href="index{{suffix}}.html">
+          <img src="assets/brand-logo.png" alt="" class="w-8 h-8 rounded-lg shadow-sm object-contain">
           <div class="flex flex-col">
             <span class="font-headline-md text-[20px] tracking-tight font-bold text-slate-900">Superlight</span>
           </div>
         </a>
         <nav aria-label="{{t.index.main_navigation}}" class="hidden xl:flex items-center gap-6">
-          <a class="transition-colors text-blue-600 font-semibold text-sm" href="#features">{{t.index.features}}</a>
+          <a class="transition-colors text-blue-600 font-semibold text-sm" href="#product-features">{{t.index.features}}</a>
           <a class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors" href="#philosophy">{{t.index.philosophy}}</a>
           <a class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors" href="#download">{{t.index.download}}</a>
           <a class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors" href="#changelog">{{t.index.release_notes}}</a>
@@ -190,7 +191,7 @@
               <div class="browser-window-canvas relative w-full aspect-[16/10.5] rounded-2xl overflow-hidden bg-slate-50 flex flex-col justify-between select-none">
                 <!-- Rust UI Lab homepage -->
                 <iframe class="absolute inset-0 w-full h-full border-0 pointer-events-none"
-                  src="assets/desktop-home-preview/index.html"
+                  src="assets/desktop-home-preview/index.html?lang={{htmlLang}}"
                   title="Superlight Browser · Windows" tabindex="-1"></iframe>
               </div>
             </div>
@@ -209,16 +210,29 @@
         </div>
       </section>
 
-      <!-- Interactive Core Highlights -->
+      <section id="product-features" class="max-w-7xl mx-auto w-full px-6 lg:px-12 py-16" aria-label="{{t.index.features}}">
+        <div class="mb-12">
+          <div class="inline-flex items-center gap-2 font-label-mono text-xs text-blue-600 font-semibold tracking-wider uppercase">
+            <span class="h-0.5 w-6 bg-blue-600 rounded-full"></span>
+            <span>{{t.index.features_section}}</span>
+          </div>
+          <h2 class="philosophy-heading font-headline-lg">
+            <span class="philosophy-heading__lead">{{t.index.ai_makes_building_an_app_easier_than}}</span>
+            <span class="philosophy-heading__point">{{t.index.making_a_great_product_still_takes_care}}</span>
+          </h2>
+        </div>
+        {{> feature-gallery}}
+      </section>
+
+      <!-- Philosophy -->
       <section id="philosophy" class="max-w-7xl mx-auto w-full px-6 lg:px-12 py-16">
         <div class="mb-12">
             <div class="inline-flex items-center gap-2 font-label-mono text-xs text-blue-600 font-semibold tracking-wider uppercase">
               <span class="h-0.5 w-6 bg-blue-600 rounded-full"></span>
-              <span class="">{{t.index.core_engineering}}</span>
+              <span class="">{{t.index.philosophy_section}}</span>
             </div>
           <h2 class="philosophy-heading font-headline-lg">
-            <span class="philosophy-heading__lead">{{t.index.ai_makes_building_an_app_easier_than}}</span>
-            <span class="philosophy-heading__point">{{t.index.making_a_great_product_still_takes_care}}</span>
+            <span class="philosophy-heading__point">{{t.index.philosophy_point}}</span>
           </h2>
         </div>
         <!-- Bento Grid Cards (Light Modern Aesthetic) -->
@@ -289,7 +303,7 @@
           <div class="lg:w-5/12 flex flex-col gap-4">
             <div class="inline-flex items-center gap-2 font-label-mono text-xs text-blue-600 font-semibold tracking-wider uppercase">
               <span class="h-0.5 w-6 bg-blue-600 rounded-full"></span>
-              <span class="">{{t.index.specifications_installation}}</span>
+              <span class="">{{t.index.installation_section}}</span>
             </div>
             <h2 class="font-headline-lg text-2xl sm:text-headline-lg text-slate-900 font-bold tracking-tight">
               {{t.index.lightweight_ready_to_go}}

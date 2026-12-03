@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rust 轻传预览</title>
+  <style>
+    html, body { margin: 0; overflow: hidden; }
+    .viewport { width: 100%; aspect-ratio: 8 / 5; position: relative; container-type: inline-size; overflow: hidden; }
+    .surface {
+      position: absolute; top: 0; left: 0; width: 960px; height: 600px; border: 0;
+      transform: scale(var(--scale, 1)); transform-origin: top left;
+    }
+    @supports (transform: scale(calc(1px / 1px))) {
+      .surface { transform: scale(calc(100cqw / 960px)); }
+    }
+    iframe { display: block; width: 100%; height: 100%; border: 0; }
+    .floating-toolbar {
+      position: absolute; top: 44px; right: 4.5px;
+      width: 35px; height: 516.5px;
+      border-radius: 18px;
+      box-shadow: 0 2px 5px rgb(0 0 0 / 18%);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport">
+    <div class="surface">
+      <iframe title="Rust 轻传"></iframe>
+      <img class="floating-toolbar" src="floating-toolbar.png" alt="右侧悬浮工具栏">
+    </div>
+  </div>
+  <script>
+    const english = /^en(?:-|$)/i.test(new URLSearchParams(location.search).get('lang') || '');
+    document.documentElement.lang = english ? 'en' : 'zh-CN';
+    const screen = document.querySelector('iframe');
+    screen.src = english ? 'nearby.html?lang=en' : 'nearby.html?lang=zh';
+    screen.title = english ? 'Rust Nearby transfer' : 'Rust 轻传';
+    document.title = screen.title;
+    if (english) document.querySelector('.floating-toolbar').alt = 'Floating toolbar';
+    const viewport = document.querySelector('.viewport');
+    function resize() {
+      viewport.style.setProperty('--scale', viewport.getBoundingClientRect().width / 960);
+    }
+    if (!CSS.supports('transform', 'scale(calc(1px / 1px))')) {
+      new ResizeObserver(resize).observe(viewport);
+      resize();
+    }
+  </script>
+</body>
+</html>

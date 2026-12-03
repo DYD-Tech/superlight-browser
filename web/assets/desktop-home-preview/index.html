@@ -27,11 +27,18 @@
 <body>
   <div class="viewport">
     <div class="surface">
-      <iframe src="home.html" title="Rust 新标签页"></iframe>
+      <iframe title="Rust 新标签页"></iframe>
       <img class="floating-toolbar" src="floating-toolbar.png" alt="右侧悬浮工具栏">
     </div>
   </div>
   <script>
+    const english = /^en(?:-|$)/i.test(new URLSearchParams(location.search).get('lang') || '');
+    document.documentElement.lang = english ? 'en' : 'zh-CN';
+    const screen = document.querySelector('iframe');
+    screen.src = english ? 'home.en.html' : 'home.html';
+    screen.title = english ? 'Rust New Tab' : 'Rust 新标签页';
+    document.title = screen.title;
+    if (english) document.querySelector('.floating-toolbar').alt = 'Floating toolbar';
     const viewport = document.querySelector('.viewport');
     function resize() {
       viewport.style.setProperty('--scale', viewport.getBoundingClientRect().width / 960);

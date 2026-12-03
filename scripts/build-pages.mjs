@@ -7,6 +7,7 @@ const escapeHtml = value => value.replace(/[&<>"']/g, character => ({
 })[character]);
 
 const languagePicker = await read("src/partials/language-picker.html");
+const featureGallery = await read("src/partials/feature-gallery.html");
 const translations = {
   zh: JSON.parse(await read("src/locales/zh.json")),
   en: JSON.parse(await read("src/locales/en.json")),
@@ -17,7 +18,8 @@ if (JSON.stringify(Object.keys(translations.zh).sort()) !== JSON.stringify(Objec
 
 for (const page of ["index", "privacy", "terms"]) {
   const template = (await read(`src/pages/${page}.html`))
-    .replaceAll("{{> language-picker}}", languagePicker);
+    .replaceAll("{{> language-picker}}", languagePicker)
+    .replaceAll("        {{> feature-gallery}}", featureGallery.trimEnd());
   for (const language of ["zh", "en"]) {
     const values = {
       page,

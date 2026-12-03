@@ -1,10 +1,11 @@
-const mobilePreview = document.querySelector('#superlight-mobile-preview');
-if (mobilePreview) {
-  const canvas = mobilePreview.querySelector('.browser-window-canvas');
-  const screen = canvas.querySelector('iframe');
-  // Observe the layout width, since the showcase also scales on hover.
-  const observer = new ResizeObserver(([entry]) => {
-    screen.style.transform = 'scale(' + entry.contentRect.width / screen.width + ')';
+const canvases = document.querySelectorAll('#superlight-mobile-preview .browser-window-canvas, [data-ui-lab-viewport]');
+if (canvases.length) {
+  // Measure the layout width before any hover transforms on the showcase.
+  const observer = new ResizeObserver(entries => {
+    for (const { target, contentRect } of entries) {
+      const screen = target.querySelector('iframe');
+      screen.style.transform = 'scale(' + contentRect.width / screen.width + ')';
+    }
   });
-  observer.observe(canvas);
+  canvases.forEach(canvas => observer.observe(canvas));
 }

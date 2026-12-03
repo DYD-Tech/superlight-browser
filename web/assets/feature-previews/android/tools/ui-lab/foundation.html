@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>UI Lab · 主页与底部工具栏</title>
+  <link rel="stylesheet" href="menu.css"><link rel="stylesheet" href="lab.css"><link rel="stylesheet" href="phone-scene.css"><link rel="stylesheet" href="phone-frame.css"><link rel="stylesheet" href="foundation.css"><link rel="stylesheet" href="foundation-home.css">
+  <link rel="stylesheet" href="foundation-transfer.css">
+  <script src="lab.js" defer></script><script src="phone-scene.js" defer></script><script src="foundation-home.js" defer></script><script src="foundation-transfer.js" defer></script><script src="foundation.js" defer></script><script src="phone-frame.js" defer></script>
+</head>
+<body>
+<header class="lab-header"><a class="brand" href="index.html"><span class="brand-mark">u.</span> UI LAB <span class="edition">/ 极轻浏览器</span></a><span class="local-badge"><i></i> 本地设计实验室</span></header>
+<main>
+  <section class="introduction"></section>
+  <section class="controls" aria-label="基准校验">
+    <label><input id="overlay-reference" type="checkbox"> <span data-en="Overlay device screenshot">叠加半透明真机截图</span></label>
+    <label><span data-en="Loading indicator">加载效果</span> <select id="loading-preview"><option value="0" data-en="Hidden">不显示</option><option value="20" data-en="Loading 20%">加载 20%</option><option value="65" data-en="Loading 65%">加载 65%</option><option value="100" data-en="Complete">完成</option></select></label>
+    <span id="foundation-scale-controls" hidden>
+      <label><span data-en="Preview width">外壳宽度</span> <input id="foundation-zoom" type="range" min="100" max="360" value="280"><output id="foundation-zoom-value" for="foundation-zoom">280 px</output></label>
+      <label><span data-en="Screen viewport">屏幕布局</span> <select id="foundation-viewport"><option value="360,800">360 × 800</option><option value="412,915">412 × 915</option></select></label>
+    </span>
+    <label id="foundation-guide-control" hidden><input id="foundation-guide-preview" type="checkbox"> <span data-en="Toolbar guide">新手手势说明</span></label>
+    <label id="foundation-transfer-control" hidden><span data-en="Nearby devices">附近设备</span> <select id="foundation-transfer-preview"><option value="searching" data-en="Searching">搜索中</option><option value="found" data-en="Device found">已发现设备</option></select></label>
+    <label id="foundation-agent-control" hidden><span data-en="Address bar">地址栏</span> <select id="foundation-agent-toolbar"><option value="shown" data-en="Shown">显示</option><option value="hidden" data-en="Hidden">收起</option></select></label>
+    <label id="foundation-ai-control" hidden><span data-en="AI overlay">AI 浮层</span> <select id="foundation-ai-state"><option value="open" data-en="Open">展开</option><option value="closed" data-en="Collapsed">收起</option></select></label>
+  </section>
+  <div class="gallery" id="foundation-gallery"></div>
+  <footer><span data-en="UI LAB / Device reference">UI LAB / 真机基准</span><span>1260 × 2800 · 1000023522.jpg · 2026-11-06</span></footer>
+</main>
+</body>
+</html>
