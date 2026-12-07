@@ -2,11 +2,13 @@
   "devDependencies": {
     "@tailwindcss/container-queries": "0.1.1",
     "@tailwindcss/forms": "0.5.10",
+    "playwright-core": "1.65.2",
     "tailwindcss": "3.4.17"
   },
   "scripts": {
     "build:css": "tailwindcss -i tailwind.css -o web/assets/site.css --minify",
     "build:pages": "node scripts/build-pages.mjs",
-    "build": "npm run build:pages && npm run build:css"
+    "build": "npm run build:pages && npm run build:css",
+    "export:hero": "node scripts/export-hero-previews.mjs"
   }
 }

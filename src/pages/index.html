@@ -10,26 +10,214 @@
   <meta property="og:description" content="{{t.index.a_lightweight_browser_for_windows_and_android_2}}">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/brand-logo.png" type="image/png">
-  <link rel="preload" href="assets/fonts/outfit-2.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/geist-5.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/feature-gallery.css">
   <style>
     html, body { margin: 0; padding: 0; }
     body { overscroll-behavior: none; }
+    .site-header {
+      background-color: transparent;
+      box-shadow: 0 1px 0 transparent;
+    }
+    .site-header[data-scrolled] {
+      background-color: #faf8ff;
+      box-shadow: 0 1px 0 rgb(15 23 42 / 8%);
+    }
     main > :first-child { margin-top: 0 !important; }
     main > :last-child { margin-bottom: 0 !important; }
 
-    /* 设计稿导出的自定义动效，补齐以保证浮动/投影效果生效 */
+    .site-header__inner,
+    .hero__layout,
+    #product-features,
+    #philosophy,
+    #download,
+    .home-download-cta,
+    .site-footer__layout {
+      width: min(71.25rem, calc(100% - 2 * clamp(1.5rem, 4vw, 3rem)));
+      margin-inline: auto;
+    }
+    .site-header__inner { position: relative; height: 4rem; }
+    .site-header__menu {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      gap: clamp(1.25rem, 2.1vw, 2rem);
+      white-space: nowrap;
+    }
+    .site-header__menu a,
+    .site-header__lab {
+      font: 400 1rem/1.4 "Google Sans Flex", Geist, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .site-header .language-picker summary {
+      border-color: transparent;
+      border-radius: 50%;
+      background: transparent;
+    }
+    .site-header .language-picker summary:hover,
+    .site-header .language-picker[open] summary { background: rgb(37 99 235 / 7%); }
+    .hero {
+      display: grid;
+      align-items: center;
+      min-block-size: 100svh;
+      padding-top: 4rem;
+      background:
+        linear-gradient(to bottom, #faf8ff00 76%, #faf8ff 100%),
+        radial-gradient(ellipse 62% 62% at 74% 54%, #e1eaff 0%, #f8f7ff 76%, #faf8ff 100%);
+    }
+    .hero__layout {
+      display: grid;
+      align-items: center;
+      gap: clamp(2rem, 4vw, 3.5rem);
+      padding-block: 2.75rem 3.75rem;
+    }
+    .hero__copy {
+      display: grid;
+      justify-items: start;
+      min-width: 0;
+      font-family: "Google Sans Flex", Geist, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .hero__text {
+      display: grid;
+      grid-template-columns: minmax(0, max-content);
+      max-inline-size: 100%;
+    }
+    .hero__title {
+      font-family: "Google Sans Flex", Outfit, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: clamp(2.375rem, 4.4vw, 3.375rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+    html[lang="zh-CN"] .hero__title { letter-spacing: -.02em; }
+    .hero__lede {
+      margin-top: 1.125rem;
+      inline-size: 0;
+      min-inline-size: 100%;
+      font-size: clamp(1rem, 1.5vw, 1.1875rem);
+      line-height: 1.55;
+      text-wrap: wrap;
+      text-align: justify;
+      text-align-last: start;
+    }
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+      margin-top: 1.625rem;
+      font-size: .875rem;
+      font-weight: 550;
+      line-height: 1.35;
+    }
+    .hero__actions a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.875rem;
+      min-inline-size: 9.25rem;
+      padding-inline: 1.1rem;
+      border-radius: 999px;
+    }
+    @media (max-width: 26.25rem) {
+      html[lang="en"] .hero__actions { display: grid; }
+    }
+    .hero__stage { position: relative; min-width: 0; padding: 0 8% 12%; }
+    .hero__preview {
+      overflow: hidden;
+      box-shadow: 0 15px 34px rgb(32 61 117 / 13%), 0 2px 6px rgb(32 61 117 / 6%);
+    }
+    .hero__stage .superlight-desktop-preview { border-radius: 3.36% / 5.25%; }
+    #superlight-mobile-preview {
+      right: 0;
+      bottom: 0;
+      width: 28%;
+      border-radius: 12% / 6%;
+    }
+    .hero__preview::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      border: 1px solid rgb(171 189 220 / 35%);
+      box-shadow: inset 0 1px 1px rgb(255 255 255 / 80%);
+      pointer-events: none;
+    }
     @keyframes float-desktop { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
     @keyframes float-mobile { 0%, 100% { translate: 0 0; } 50% { translate: 0 8px; } }
-    .animate-float-desktop { animation: float-desktop 7s ease-in-out infinite; }
-    .animate-float-mobile { animation: float-mobile 6.5s ease-in-out infinite; }
-    .shadow-stage-desktop { box-shadow: 0 24px 60px -20px rgba(15, 23, 42, 0.18), 0 8px 24px -12px rgba(37, 99, 235, 0.14); }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero__stage .superlight-desktop-preview { animation: float-desktop 7s ease-in-out infinite; }
+      #superlight-mobile-preview { animation: float-mobile 6.5s ease-in-out infinite; }
+    }
+    @media (min-width: 1024px) {
+      .hero__layout {
+        grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+        padding-block: clamp(2.5rem, 6vh, 3.5rem) clamp(3.5rem, 8vh, 5.5rem);
+      }
+      .hero__copy { padding-bottom: 4rem; }
+      html[lang="en"] .hero__title { font-size: clamp(2.625rem, 3.9vw, 3.125rem); }
+      html[lang="en"] .hero__lede { font-size: clamp(1.0625rem, 1.45vw, 1.15625rem); }
+      .hero__stage {
+        padding: 0 8% 13.75% 0;
+        inset-inline-start: calc(-1 * clamp(0px, (100vw - 1024px) / 9, 24px));
+      }
+      html[lang="zh-CN"] .hero__copy { grid-template-columns: minmax(0, max-content); }
+      html[lang="zh-CN"] .hero__actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        inline-size: 0;
+        min-inline-size: 100%;
+        gap: .625rem;
+      }
+      html[lang="zh-CN"] .hero__actions a {
+        min-inline-size: 0;
+        padding-inline: .375rem;
+        white-space: nowrap;
+      }
+      .superlight-desktop-preview .browser-window-canvas { aspect-ratio: 536 / 343; }
+      #superlight-mobile-preview { width: 28.6%; }
+      .site-header__menu { display: flex; }
+    }
+    @media (min-width: 1024px) and (max-height: 760px) {
+      .hero__layout { padding-block: 2.25rem 3.25rem; }
+    }
+    @media (1024px <= width < 1200px) {
+      .hero__layout { gap: 2rem; }
+      .hero__actions a { padding-inline: .875rem; }
+      html[lang="zh-CN"] .hero__actions { font-size: .8125rem; }
+      html[lang="zh-CN"] .hero__actions a { padding-inline: .1875rem; }
+    }
+    @media (width < 1200px) {
+      html[lang="en"] .hero__lede {
+        text-align: start;
+        text-wrap: balance;
+      }
+    }
+    @media (min-width: 1200px) {
+      html[lang="en"] .hero__copy { grid-template-columns: minmax(0, max-content); }
+      html[lang="en"] .hero__actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        inline-size: 0;
+        min-inline-size: 100%;
+        gap: .75rem;
+      }
+      html[lang="en"] .hero__actions a {
+        min-inline-size: 0;
+        padding-inline: .5rem;
+      }
+    }
+    @media (max-width: 1023px) {
+      .hero__stage { width: min(100%, 40rem); margin-inline: auto; }
+    }
+    @media (max-width: 480px) {
+      .hero__layout { padding-block: 2.25rem 3.25rem; }
+      /* The desktop frame starts 8% in, so shift the combined silhouette by half that inset. */
+      .hero__stage { inset-inline-start: -4%; }
+    }
     .site-icon { flex-shrink: 0; vertical-align: middle; }
-    #superlight-mobile-preview iframe { transform: scale(0.4111111111); }
-    @media (min-width: 640px) { #superlight-mobile-preview iframe { transform: scale(0.5083333333); } }
+
     .philosophy-heading { display: grid; gap: 0.4em; margin: 0.65em 0 0; letter-spacing: -0.025em; text-wrap: balance; max-width: 78rem; }
     .philosophy-heading__lead { color: #475569; font-size: clamp(1.125rem, 2.2vw, 1.65rem); line-height: 1.45; font-weight: 500; }
     .philosophy-heading__point { color: #0f172a; font-size: clamp(1.5rem, 3.45vw, 2.5rem); line-height: 1.36; font-weight: 700; }
@@ -76,25 +264,25 @@
     <symbol id="icon-verified" viewBox="0 -960 960 960"><path d="m344-60-76-128-144-32 14-148-98-112 98-112-14-148 144-32 76-128 136 58 136-58 76 128 144 32-14 148 98 112-98 112 14 148-144 32-76 128-136-58-136 58Zm34-102 102-44 104 44 56-96 110-26-10-112 74-84-74-86 10-112-110-24-58-96-102 44-104-44-56 96-110 24 10 112-74 86 74 84-10 114 110 24 58 96Zm102-318Zm-42 142 226-226-56-58-170 170-86-84-56 56 142 142Z"/></symbol>
   </svg>
 
-  <header class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200/80">
-    <div class="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-6">
+  <header class="site-header fixed top-0 w-full z-50">
+    <div class="site-header__inner flex items-center justify-between gap-6">
       <div class="flex items-center gap-8">
-        <a class="flex items-center gap-3 group" href="index{{suffix}}.html">
-          <img src="assets/brand-logo.png" alt="" class="w-8 h-8 rounded-lg shadow-sm object-contain">
+        <a class="flex items-center gap-2.5 group" href="index{{suffix}}.html">
+          <img src="assets/brand-mark.svg" alt="" class="w-7 h-7 object-contain">
           <div class="flex flex-col">
             <span class="font-headline-md text-[20px] tracking-tight font-bold text-slate-900">Superlight</span>
           </div>
         </a>
-        <nav aria-label="{{t.index.main_navigation}}" class="hidden xl:flex items-center gap-6">
-          <a class="transition-colors text-blue-600 font-semibold text-sm" href="#product-features">{{t.index.features}}</a>
-          <a class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors" href="#philosophy">{{t.index.philosophy}}</a>
-          <a class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors" href="#download">{{t.index.download}}</a>
-          <a class="text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors" href="#changelog">{{t.index.release_notes}}</a>
+        <nav aria-label="{{t.index.main_navigation}}" class="site-header__menu hidden items-center">
+          <a class="text-slate-600 hover:text-slate-900 transition-colors" href="#product-features">{{t.index.features}}</a>
+          <a class="text-slate-600 hover:text-slate-900 transition-colors" href="#philosophy">{{t.index.philosophy}}</a>
+          <a class="text-slate-600 hover:text-slate-900 transition-colors" href="#download">{{t.index.download}}</a>
+          <a class="text-slate-600 hover:text-slate-900 transition-colors" href="#changelog">{{t.index.release_notes}}</a>
         </nav>
       </div>
       <div class="header-actions flex items-center gap-3">
         <div class="flex items-center gap-2">
-          <a class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-slate-600 hover:text-blue-600 hover:bg-slate-50 transition-all text-sm font-medium border border-transparent hover:border-slate-200" href="https://dydlab.com" rel="noopener noreferrer" target="_blank">
+          <a class="site-header__lab inline-flex items-center gap-1.5 py-1.5 text-slate-600 hover:text-blue-600 transition-colors" href="https://dydlab.com" rel="noopener noreferrer" target="_blank">
             <span class="">{{t.index.dyd_lab}}</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-slate-400" aria-hidden="true"><path d="M13 5h6v6m0-6-9 9"/><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
           </a>
@@ -104,113 +292,39 @@
     </div>
   </header>
 
-  <main class="w-full pt-20 bg-[#faf8ff]">
+  <main class="w-full bg-[#faf8ff]">
     <div class="flex flex-col w-full relative overflow-hidden">
 
-      <!-- Bright Airy Glow Gradients -->
-      <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-gradient-to-b from-blue-100/70 via-sky-50/50 to-transparent blur-[110px] pointer-events-none rounded-full -z-10"></div>
-      <div class="absolute top-[800px] right-[-100px] w-[500px] h-[500px] bg-indigo-50/80 blur-[120px] pointer-events-none rounded-full -z-10"></div>
-      <div class="absolute top-[1700px] left-[-120px] w-[500px] h-[500px] bg-blue-50/70 blur-[130px] pointer-events-none rounded-full -z-10"></div>
-
-      <!-- Hero Section -->
-      <section id="features" class="max-w-7xl mx-auto w-full px-6 lg:px-12 pt-8 lg:pt-16 pb-16 lg:pb-24">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          <!-- Left Column: Copy & Actions -->
-          <div class="lg:col-span-6 flex flex-col items-start text-left z-10">
-            <!-- Main Headline -->
-            <h1 lang="zh-CN" class="font-headline-xl mb-5 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-slate-900 sm:gap-x-4">
-              <span class="block text-[36px] sm:text-[48px] lg:text-[56px] font-bold leading-[1.1] tracking-tight">{{t.index.superlight_browser}}</span>
-              <span lang="en" class="brand-subtitle whitespace-nowrap text-sm font-medium leading-tight tracking-tight text-blue-600 sm:text-base lg:text-lg">Superlight Browser</span>
-            </h1>
-            <!-- Subheadline -->
-            <p class="font-body-lg text-slate-600 leading-relaxed mb-8 max-w-xl text-base sm:text-lg">{{t.index.more_than_lightweight_bring_browsing_reading_notes}}</p>
-            <!-- Call to Actions -->
-            <div class="hero-downloads gap-3.5 w-full mb-6 font-sans">
-              <a class="inline-flex items-center justify-between gap-4 px-5 py-3.5 rounded-xl bg-blue-600 text-white shadow-[0_4px_20px_rgba(37,99,235,0.25)] hover:bg-blue-700 hover:shadow-[0_6px_24px_rgba(37,99,235,0.35)] transition-[background-color,box-shadow] group" href="https://github.com/DYD-Tech/superlight-browser/releases/latest/download/SuperlightBrowser-Setup.msi">
-                <div class="flex items-center gap-3">
-                  <svg width="24" height="24" viewBox="0 0 24 24" class="shrink-0 transition-transform group-hover:-translate-y-0.5" aria-hidden="true" fill="currentColor"><path d="M21 2H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h7v2H8v2h8v-2h-2v-2h7c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2Zm0 14H3V4h18v12Z"/></svg>
-                  <div class="flex flex-col text-left">
-                    <span class="text-sm font-bold leading-tight">{{t.index.download_for_windows}}</span>
-                    <span class="text-[11px] text-blue-100 mt-0.5">{{t.index.msi_installer_64_bit}}<span data-release-version="windows"></span></span>
-                  </div>
-                </div>
-                <span class="text-[11px] px-2 py-0.5 rounded bg-white/20 text-white shrink-0">Win10/11</span>
-              </a>
-              <a class="inline-flex items-center justify-between gap-4 px-5 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 hover:border-slate-300 shadow-sm transition-colors group" href="{{t.index.android_apk_url}}" id="download-android" data-android-download>
-                <div class="flex items-center gap-3">
-                  <svg width="24" height="24" viewBox="0 0 24 24" class="shrink-0 text-blue-600 transition-transform group-hover:-translate-y-0.5" aria-hidden="true" fill="currentColor"><path d="M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2Zm0 2v17H7V3h10ZM11 21h2v1h-2v-1Z"/></svg>
-                  <div class="flex flex-col text-left">
-                    <span class="text-sm font-bold text-slate-900 leading-tight">{{t.index.download_for_android}}</span>
-                    <span class="text-[11px] text-slate-500 mt-0.5">{{t.index.apk_installer}}<span data-release-version="android"></span></span>
-                  </div>
-                </div>
-                <span class="text-[11px] px-2 py-0.5 rounded bg-blue-50 text-blue-600 border border-blue-200 shrink-0">Android 8.0+</span>
-              </a>
+      <section id="features" class="hero">
+        <div class="hero__layout">
+          <div class="hero__copy">
+            <div class="hero__text">
+              <h1 class="hero__title text-slate-900">{{t.index.superlight_browser}}</h1>
+              <p class="hero__lede text-slate-600">{{t.index.hero_lede}}</p>
             </div>
-            <!-- Requirements Tagline -->
-            <div class="inline-flex items-center gap-2 text-slate-500 text-xs">
-              <svg width="16" height="16" class="site-icon text-[16px] text-blue-600" fill="currentColor" aria-hidden="true"><use href="#icon-verified"/></svg>
-              <span class="">{{t.index.independently_maintained_for_windows_edge_webview2_and}}</span>
+            <div class="hero__actions">
+              <a class="bg-blue-600 text-white hover:bg-blue-700 transition-colors" href="https://github.com/DYD-Tech/superlight-browser/releases/latest/download/SuperlightBrowser-Setup.msi">{{t.index.download_for_windows}}</a>
+              <a class="bg-white/80 text-slate-900 border border-slate-200 hover:bg-white transition-colors" href="{{t.index.android_apk_url}}" id="download-android" data-android-download>{{t.index.download_for_android}}</a>
             </div>
-            <ul class="flex flex-wrap items-center gap-2 mt-8 pt-6 border-t border-slate-200/80 w-full" aria-label="{{t.index.browser_features}}">
-              <li class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200/90 text-slate-600 text-xs font-medium shadow-xs whitespace-nowrap">
-                <svg width="14" height="14" class="site-icon text-blue-600 text-[14px]" fill="currentColor" aria-hidden="true"><use href="#icon-fullscreen"/></svg>
-                <span>{{t.index.borderless_browsing}}</span>
-              </li>
-              <li class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200/90 text-slate-600 text-xs font-medium shadow-xs whitespace-nowrap">
-                <svg width="14" height="14" class="site-icon text-blue-600 text-[14px]" fill="currentColor" aria-hidden="true"><use href="#icon-auto_awesome"/></svg>
-                <span>{{t.index.ai_assistant}}</span>
-              </li>
-              <li class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200/90 text-slate-600 text-xs font-medium shadow-xs whitespace-nowrap">
-                <svg width="14" height="14" class="site-icon text-blue-600 text-[14px]" fill="currentColor" aria-hidden="true"><use href="#icon-menu_book"/></svg>
-                <span>{{t.index.reader_and_notes}}</span>
-              </li>
-              <li class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200/90 text-slate-600 text-xs font-medium shadow-xs whitespace-nowrap">
-                <svg width="14" height="14" class="site-icon text-blue-600 text-[14px]" fill="currentColor" aria-hidden="true"><use href="#icon-sync"/></svg>
-                <span>{{t.index.webdav_sync}}</span>
-              </li>
-              <li class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200/90 text-slate-600 text-xs font-medium shadow-xs whitespace-nowrap">
-                <svg width="14" height="14" class="site-icon text-blue-600 text-[14px]" fill="currentColor" aria-hidden="true"><use href="#icon-send"/></svg>
-                <span>{{t.index.nearby_file_transfer}}</span>
-              </li>
-              <li class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200/90 text-slate-600 text-xs font-medium shadow-xs whitespace-nowrap">
-                <svg width="14" height="14" viewBox="0 0 24 24" class="text-blue-600" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="13" height="13" rx="2"/><path stroke-linecap="round" d="M8 4h11a1 1 0 0 1 1 1v11"/></svg>
-                <span>{{t.index.workspaces}}</span>
-              </li>
-            </ul>
           </div>
+          <div class="hero__stage">
 
-          <!-- Right Column: Floating Dual Browser Showcase Stage -->
-          <div class="lg:col-span-6 relative flex items-center justify-center w-full min-h-[420px] lg:min-h-[500px]">
-            <!-- Subtle Stage Glow Behind Window -->
-            <div class="absolute -inset-4 bg-gradient-to-tr from-blue-500/10 via-indigo-400/5 to-transparent rounded-full blur-3xl pointer-events-none"></div>
-
-            <!-- COMPONENT 1: SUPERLIGHT DESKTOP FLOATING WINDOW PREVIEW -->
-            <div class="superlight-desktop-preview relative w-full max-w-[580px] rounded-2xl bg-white border border-slate-200/90 shadow-stage-desktop animate-float-desktop transition-all duration-300 hover:shadow-2xl" id="superlight-desktop-preview">
-              <!-- Window Canvas: Zero Pixels Chrome, pure webpage viewport -->
-              <div class="browser-window-canvas relative w-full aspect-[16/10.5] rounded-2xl overflow-hidden bg-slate-50 flex flex-col justify-between select-none">
-                <!-- Rust UI Lab homepage -->
-                <iframe class="absolute inset-0 w-full h-full border-0 pointer-events-none"
-                  src="assets/desktop-home-preview/index.html?lang={{htmlLang}}"
-                  title="Superlight Browser · Windows" tabindex="-1"></iframe>
+            <div class="hero__preview superlight-desktop-preview relative w-full bg-white" id="superlight-desktop-preview">
+              <div class="browser-window-canvas aspect-[16/10.5]">
+                <img class="block w-full h-full object-cover object-top" src="assets/hero-previews/desktop.{{language}}.webp"
+                  width="1280" height="840" alt="Superlight Browser · Windows">
               </div>
             </div>
 
-            <!-- COMPONENT 2: SUPERLIGHT MOBILE FLOATING WINDOW PREVIEW (Pure Software Interface, No Phone Shell) -->
-            <div class="superlight-mobile-preview absolute -right-3 -bottom-6 sm:-right-4 sm:-bottom-8 w-[150px] sm:w-[185px] rounded-2xl bg-white/90 backdrop-blur-xl border border-slate-200/80 shadow-2xl animate-float-mobile z-30 transition-all duration-300 hover:scale-105 overflow-hidden" id="superlight-mobile-preview">
-              <div class="browser-window-canvas relative w-full aspect-[9/20] bg-white overflow-hidden">
-                <iframe class="absolute top-0 left-0 border-0 origin-top-left pointer-events-none"
-                  style="max-width:none"
-                  src="assets/mobile-home-preview/index.html?lang={{htmlLang}}"
-                  width="360" height="800" title="{{t.index.superlight_browser_android_home_preview}}"
-                  tabindex="-1"></iframe>
-              </div>
+            <div class="hero__preview superlight-mobile-preview absolute z-30 bg-white" id="superlight-mobile-preview">
+              <img class="block w-full h-auto" src="assets/hero-previews/mobile.{{language}}.webp"
+                width="360" height="720" alt="{{t.index.superlight_browser_android_home_preview}}">
             </div>
           </div>
         </div>
       </section>
 
-      <section id="product-features" class="max-w-7xl mx-auto w-full px-6 lg:px-12 py-16" aria-label="{{t.index.features}}">
+      <section id="product-features" class="pt-10 pb-16" aria-label="{{t.index.features}}">
         <div class="mb-12">
           <div class="inline-flex items-center gap-2 font-label-mono text-xs text-blue-600 font-semibold tracking-wider uppercase">
             <span class="h-0.5 w-6 bg-blue-600 rounded-full"></span>
@@ -225,7 +339,7 @@
       </section>
 
       <!-- Philosophy -->
-      <section id="philosophy" class="max-w-7xl mx-auto w-full px-6 lg:px-12 py-16">
+      <section id="philosophy" class="py-16">
         <div class="mb-12">
             <div class="inline-flex items-center gap-2 font-label-mono text-xs text-blue-600 font-semibold tracking-wider uppercase">
               <span class="h-0.5 w-6 bg-blue-600 rounded-full"></span>
@@ -298,7 +412,7 @@
       </section>
 
       <!-- Installation & System Architecture Specs (Light Mode Grid) -->
-      <section id="download" class="max-w-7xl mx-auto w-full px-6 lg:px-12 py-16">
+      <section id="download" class="py-16">
         <div class="flex flex-col lg:flex-row gap-12 items-start">
           <div class="lg:w-5/12 flex flex-col gap-4">
             <div class="inline-flex items-center gap-2 font-label-mono text-xs text-blue-600 font-semibold tracking-wider uppercase">
@@ -369,7 +483,7 @@
       </section>
 
       <!-- Bottom CTA Banner (Bright Gradient Card) -->
-      <section class="max-w-7xl mx-auto w-full px-6 lg:px-12 pt-10 pb-20">
+      <section class="home-download-cta pt-10 pb-20">
         <div class="relative rounded-3xl overflow-hidden bg-gradient-to-b from-blue-50/80 via-white to-blue-50/40 border border-blue-200/80 p-10 lg:p-16 text-center shadow-lg backdrop-blur-xl">
           <!-- Glow Accents inside Banner -->
           <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-100/50 rounded-full blur-[90px] pointer-events-none"></div>
@@ -401,11 +515,11 @@
   </main>
 
   <footer class="w-full bg-white border-t border-slate-200 mt-12">
-    <div class="site-footer__layout max-w-7xl mx-auto px-6 lg:px-12 py-14 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
+    <div class="site-footer__layout py-14 flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
       <div class="site-footer__copyright font-label-mono text-xs text-slate-400">{{t.index.2026_dyd_lab}}</div>
       <div class="site-footer__content flex flex-wrap items-center gap-6 md:gap-8">
         <div class="flex items-center gap-3">
-          <img src="assets/brand-logo.png" alt="" class="w-7 h-7 rounded-lg shadow-sm object-contain">
+          <img src="assets/brand-mark.svg" alt="" class="w-7 h-7 object-contain">
           <span class="font-headline-sm text-base font-bold text-slate-900">Superlight Browser</span>
         </div>
         <nav id="changelog" aria-label="{{t.index.footer}}" class="site-footer__links flex flex-wrap items-center gap-6 md:gap-8">
@@ -426,6 +540,15 @@
     </div>
   </footer>
 
+  <script>
+    const siteHeader = document.querySelector('.site-header');
+    const updateHeaderBackground = () => {
+      siteHeader.toggleAttribute('data-scrolled', window.scrollY > 0);
+    };
+    window.addEventListener('scroll', updateHeaderBackground, { passive: true });
+    window.addEventListener('pageshow', updateHeaderBackground);
+    updateHeaderBackground();
+  </script>
   <script src="assets/mobile-home-preview/embed.js" defer></script>
   <script src="assets/release-versions.js" defer></script>
 </body>

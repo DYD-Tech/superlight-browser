@@ -1,6 +1,6 @@
-const canvases = document.querySelectorAll('#superlight-mobile-preview .browser-window-canvas, [data-ui-lab-viewport]');
+const canvases = document.querySelectorAll('[data-ui-lab-viewport]');
 if (canvases.length) {
-  // Measure the layout width before any hover transforms on the showcase.
+  // Scale each feature preview from its own source viewport.
   const observer = new ResizeObserver(entries => {
     for (const { target, contentRect } of entries) {
       const screen = target.querySelector('iframe');

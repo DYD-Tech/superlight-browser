@@ -60,4 +60,4 @@ GitHub Pages 的 Build and deployment / Source 选择 **GitHub Actions**。工�
 
 Cloudflare Pages 连接 Git 仓库时，构建命令使用 `npm run build`，输出目录使用 `web`；直接上传时上传本地完整构建后的 `web/` 内容。生成的页面未提交到 Git，不能跳过 Git 集成部署的构建步骤。
 
-首页手机预览通过 iframe 的 `lang` 参数跟随父页面语言，复用同一套 HTML 和尺寸。文案在 `web/assets/mobile-home-preview/language.js`，可见英文与 Android 的 `UiTextEn.kt` 对齐（Nav、Games、Reading、Notes、Nutstore、Agent、Home）。
+首页的 Windows 与 Android 预览源稿分别在 `web/assets/desktop-home-preview/` 和 `web/assets/mobile-home-preview/`。修改源稿后，运行 `npm run export:hero`，用本机 Chrome 生成中英文四张 WebP，再运行 `npm run build` 预览。需要指定其他 Chromium 浏览器时，设置 `HERO_PREVIEW_BROWSER` 为可执行文件路径。生成文件在 `web/assets/hero-previews/`，随源稿一起提交。

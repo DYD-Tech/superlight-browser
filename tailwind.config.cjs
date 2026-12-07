@@ -144,29 +144,29 @@ const theme = {
 
           "fontFamily": {
 
-            "headline-lg": ["Outfit", "sans-serif"],
+            "headline-lg": ["Google Sans Flex", "Outfit", "sans-serif"],
 
-            "label-md": ["Geist", "sans-serif"],
+            "label-md": ["Google Sans Flex", "Geist", "sans-serif"],
 
-            "body-sm": ["Geist", "sans-serif"],
+            "body-sm": ["Google Sans Flex", "Geist", "sans-serif"],
 
-            "label-mono": ["Geist", "monospace"],
+            "label-mono": ["Google Sans Flex", "Geist", "monospace"],
 
-            "headline-lg-mobile": ["Outfit", "sans-serif"],
+            "headline-lg-mobile": ["Google Sans Flex", "Outfit", "sans-serif"],
 
-            "headline-sm": ["Outfit", "sans-serif"],
+            "headline-sm": ["Google Sans Flex", "Outfit", "sans-serif"],
 
-            "label-lg": ["Geist", "sans-serif"],
+            "label-lg": ["Google Sans Flex", "Geist", "sans-serif"],
 
-            "headline-md": ["Outfit", "sans-serif"],
+            "headline-md": ["Google Sans Flex", "Outfit", "sans-serif"],
 
-            "headline-xl": ["Outfit", "sans-serif"],
+            "headline-xl": ["Google Sans Flex", "Outfit", "sans-serif"],
 
-            "body-md": ["Geist", "sans-serif"],
+            "body-md": ["Google Sans Flex", "Geist", "sans-serif"],
 
-            "headline-xl-mobile": ["Outfit", "sans-serif"],
+            "headline-xl-mobile": ["Google Sans Flex", "Outfit", "sans-serif"],
 
-            "body-lg": ["Geist", "sans-serif"]
+            "body-lg": ["Google Sans Flex", "Geist", "sans-serif"]
 
           },
 

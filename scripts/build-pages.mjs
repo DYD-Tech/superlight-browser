@@ -23,6 +23,7 @@ for (const page of ["index", "privacy", "terms"]) {
   for (const language of ["zh", "en"]) {
     const values = {
       page,
+      language,
       htmlLang: language === "zh" ? "zh-CN" : "en",
       suffix: language === "zh" ? "" : ".en",
       zhCurrent: language === "zh" ? 'aria-current="true"' : "",
