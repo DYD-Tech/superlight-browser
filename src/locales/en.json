@@ -161,5 +161,15 @@
   "gallery.lightapps_sample": "Morning Checklist",
   "gallery.lightapps_task_water": "Drink a glass of water",
   "gallery.lightapps_task_window": "Open the window",
-  "gallery.lightapps_task_plan": "Plan the day"
+  "gallery.lightapps_task_plan": "Plan the day",
+  "faq.title": "FAQ",
+  "faq.section": "FAQ",
+  "faq.performance_question": "Do extra features slow down browsing?",
+  "faq.performance_answer": "Before adding a feature, we consider whether it belongs in the browser and how much overhead it adds. We reuse existing components wherever possible to keep that overhead low.",
+  "faq.transfer_example": "Nearby Transfer, for example, uses the browser’s existing networking components, adding very little to the installer. If the browser is already open, you can send files without launching another app.",
+  "faq.data_question": "Will the browser be maintained? What happens to my data?",
+  "faq.data_answer": "We’re committed to maintaining Superlight Browser for the long term. Your reading files and notes stay on your device in standard formats such as PDF, EPUB, and Markdown.",
+  "faq.portability": "Superlight helps you manage and sync those files. If you switch to another browser or tool, you can still open your local files in apps that support those formats.",
+  "faq.price_question": "Will Superlight Browser ever charge for features?",
+  "faq.price_answer": "Superlight Browser is free to use, and all features that are free today will stay free. We plan to earn revenue by providing services to businesses."
 }

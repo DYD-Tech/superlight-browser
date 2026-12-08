@@ -3,9 +3,27 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 
 const assetRoot = new URL('../web/assets/', import.meta.url);
-const output = new URL('hero-previews/', assetRoot);
+const features = process.argv.includes('--features');
+const output = new URL(features ? 'feature-images/' : 'hero-previews/', assetRoot);
 const origin = 'http://preview.local';
-const previews = [
+const android = 'feature-previews/android/';
+const windows = 'feature-previews/windows/';
+const phone = (name, query, scale = 2) => ({
+  name, source: android, entry: 'tools/ui-lab/foundation.html?' + query + '&screen=1',
+  width: 360, height: 720, scale, quality: .89,
+});
+const previews = features ? [
+  phone('address', 'view=home&guide=1'),
+  {
+    name: 'transfer-desktop', source: windows, entry: 'tools/ui-lab/scenes/nearby/index.html',
+    width: 480, height: 300, scale: 1, quality: .88,
+  },
+  phone('transfer-found', 'view=transfer&nearby=found', 1),
+  phone('transfer-search', 'view=transfer&nearby=searching', 1),
+  phone('assistant', 'view=agent'),
+  phone('overlay', 'view=ai'),
+  phone('lightapps', 'view=lightapps'),
+] : [
   { name: 'desktop', source: 'desktop-home-preview/', width: 640, height: 420, scale: 2, quality: .86 },
   { name: 'mobile', source: 'mobile-home-preview/', width: 360, height: 720, scale: 1, quality: .91 },
 ];
@@ -34,11 +52,13 @@ try {
       });
       const page = await context.newPage();
       for (const lang of ['zh', 'en']) {
-        await page.goto(`${origin}/${preview.source}index.html?lang=${lang}`, { waitUntil: 'networkidle' });
+        const url = new URL(preview.source + (preview.entry ?? 'index.html'), origin);
+        url.searchParams.set('lang', lang);
+        await page.goto(url.href, { waitUntil: 'networkidle' });
         for (const frame of page.frames()) {
           await frame.evaluate(async () => {
             await document.fonts.ready;
-            const images = [...document.images].filter(image => image.getAttribute('src'));
+            const images = [...document.images].filter(image => image.getAttribute('src') && image.getClientRects().length);
             await Promise.all(images.map(image => image.decode()));
           });
         }

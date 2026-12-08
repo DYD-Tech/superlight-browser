@@ -9,6 +9,7 @@
     "build:css": "tailwindcss -i tailwind.css -o web/assets/site.css --minify",
     "build:pages": "node scripts/build-pages.mjs",
     "build": "npm run build:pages && npm run build:css",
-    "export:hero": "node scripts/export-hero-previews.mjs"
+    "export:hero": "node scripts/export-hero-previews.mjs",
+    "export:features": "node scripts/export-hero-previews.mjs --features"
   }
 }

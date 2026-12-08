@@ -326,3 +326,21 @@
   border: 0;
   border-radius: 11px;
 }
+
+/* All preview sizes share the same status layer and reserve its original vertical position. */
+.foundation-screen-document .phone { --foundation-status-safe: max(34px, 9.4cqw); }
+.foundation-screen-document .foundation-status {
+  background: transparent url('assets/status-indicators-2026-11-06.png') center 3.809524cqw / 100% auto no-repeat;
+  mask-image: none;
+}
+.foundation-screen-document :is(.transfer-screen, .lightapps-screen) {
+  padding-top: var(--foundation-status-safe);
+}
+.foundation-screen-document :is(.transfer-screen, .lightapps-screen) > .foundation-status {
+  height: var(--foundation-status-safe);
+}
+.foundation-screen-document .foundation-home-scene { --address-status-safe: var(--foundation-status-safe); }
+.foundation-screen-document .foundation-agent-screen { --agent-status-height: var(--foundation-status-safe); }
+.foundation-screen-document .foundation-agent-screen:not(.foundation-ai-screen) > .foundation-status {
+  background-color: #fff;
+}

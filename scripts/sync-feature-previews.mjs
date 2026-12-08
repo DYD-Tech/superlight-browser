@@ -13,7 +13,7 @@ const androidLab = [
   'foundation-home.css', 'foundation-transfer.js', 'foundation-transfer.css',
   'phone-scene.css', 'phone-scene.js', 'phone-frame.css', 'phone-frame.js',
   'menu.css', 'lab.css', 'lab.js', 'agent-preview/screen.html', 'agent-preview/demo.js',
-  'assets/phone-home-2026-11-06.jpg',
+  'assets/phone-home-2026-11-06.jpg', 'assets/status-indicators-2026-11-06.png',
   ...['nav', 'game', 'notion', 'jianguoyun', 'localsend'].map(name => `assets/foundation-home/${name}.png`),
 ];
 const androidApp = [

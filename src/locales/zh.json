@@ -24,8 +24,8 @@
   "index.workspaces": "工作空间切换",
   "index.philosophy_section": "Philosophy · 核心理念",
   "index.philosophy_point": "做最好用的系统内核浏览器。",
-  "index.ai_makes_building_an_app_easier_than": "AI 时代，做出一款 APP 越来越容易。",
-  "index.making_a_great_product_still_takes_care": "但真正难得的，是沉下心来，用心打磨一款好产品。",
+  "index.ai_makes_building_an_app_easier_than": "AI 时代，做一款 APP 越来越简单。",
+  "index.making_a_great_product_still_takes_care": "但真正难得的，是沉下心来，打磨一款好产品。",
   "index.light_and_more": "轻",
   "index.lightweight_design_means_finding_the_right_balance": "浏览器的核心是浏览。极轻浏览器追求极致轻快的浏览体验。",
   "index.resources_for_the_features_that_matter": "极速体验",
@@ -161,5 +161,15 @@
   "gallery.lightapps_sample": "晨间清单",
   "gallery.lightapps_task_water": "喝一杯水",
   "gallery.lightapps_task_window": "开窗透气",
-  "gallery.lightapps_task_plan": "写下今天的计划"
+  "gallery.lightapps_task_plan": "写下今天的计划",
+  "faq.title": "常见问题",
+  "faq.section": "FAQ · 常见问题",
+  "faq.performance_question": "功能多了，会影响浏览性能吗？",
+  "faq.performance_answer": "我们添加功能时，会先考虑它是否适合放在浏览器里，以及会带来多少额外开销。能复用的组件就复用，尽量减少额外负担。",
+  "faq.transfer_example": "以轻传为例，它复用浏览器已有的网络组件，给安装包增加的体积很小。浏览器通常已经开着，传文件时也省去再启动一个应用。",
+  "faq.data_question": "浏览器会长期维护吗？我的数据能保留吗？",
+  "faq.data_answer": "极轻浏览器会长期维护。你的阅读文件和笔记由你掌控，PDF、EPUB 和 Markdown 都是通用格式，文件保存在本机。",
+  "faq.portability": "极轻浏览器帮你管理和同步这些文件。以后换用其他浏览器或工具，你仍可以用支持相应格式的应用打开本地文件。",
+  "faq.price_question": "极轻浏览器会收费吗？",
+  "faq.price_answer": "极轻浏览器永久免费使用，现有免费功能也会一直免费。我们的商业收入计划来自面向企业客户的服务。"
 }

@@ -32,7 +32,7 @@
     .hero__layout,
     #product-features,
     #philosophy,
-    #download,
+    #faq,
     .home-download-cta,
     .site-footer__layout {
       width: min(71.25rem, calc(100% - 2 * clamp(1.5rem, 4vw, 3rem)));
@@ -216,6 +216,55 @@
       /* The desktop frame starts 8% in, so shift the combined silhouette by half that inset. */
       .hero__stage { inset-inline-start: -4%; }
     }
+    .faq-section {
+      display: grid;
+      gap: clamp(1.75rem, 5vw, 4rem);
+      padding-block: clamp(2.75rem, 6vw, 5rem);
+    }
+    .faq-list { border-top: 1px solid #dce1ed; }
+    .faq-item { border-bottom: 1px solid #dce1ed; }
+    .faq-item summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      min-height: 4.5rem;
+      gap: 1rem;
+      padding-block: .9rem;
+      color: #0f172a;
+      font-size: clamp(1rem, 1.7vw, 1.1875rem);
+      font-weight: 650;
+      line-height: 1.45;
+      list-style: none;
+      cursor: pointer;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "";
+      width: .55rem;
+      height: .55rem;
+      margin-inline: .25rem;
+      border-right: 1.5px solid #2563eb;
+      border-bottom: 1.5px solid #2563eb;
+      transform: translateY(-.15rem) rotate(45deg);
+    }
+    .faq-item[open] summary::after { transform: translateY(.15rem) rotate(225deg); }
+    .faq-item summary:hover, .faq-item[open] summary { color: #1d4ed8; }
+    .faq-item summary:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+    .faq-answer {
+      max-inline-size: 64ch;
+      padding: 0 1.4rem 1.5rem 0;
+      color: #475569;
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+    html[lang="zh-CN"] .faq-answer { max-inline-size: 41em; }
+    .faq-answer p + p { margin-top: .7rem; }
+    @media (min-width: 850px) {
+      .faq-section { grid-template-columns: minmax(0, 1fr) minmax(0, 2.25fr); align-items: start; }
+    }
+
+
+
     .site-icon { flex-shrink: 0; vertical-align: middle; }
 
     .philosophy-heading { display: grid; gap: 0.4em; margin: 0.65em 0 0; letter-spacing: -0.025em; text-wrap: balance; max-width: 78rem; }
@@ -228,8 +277,7 @@
       .site-footer__links a { min-height: 2.25rem; }
       .site-footer__copyright { order: 1; width: 100%; border-top: 1px solid #e2e8f0; padding-top: 1rem; }
     }
-    [data-release-version] { display: inline-block; min-inline-size: 9ch; block-size: 1lh; vertical-align: top; white-space: pre; }
-    #features, #product-features, #philosophy, #download, #changelog { scroll-margin-top: 6rem; }
+    #features, #product-features, #philosophy, #faq, #download, #changelog { scroll-margin-top: 6rem; }
     .site-footer__layout { display: grid; grid-template-columns: auto 1fr; }
     .site-footer__content { justify-content: flex-end; }
     .site-footer__legal { display: flex; gap: 1.5rem; flex-basis: 100%; justify-content: flex-end; }
@@ -276,6 +324,7 @@
         <nav aria-label="{{t.index.main_navigation}}" class="site-header__menu hidden items-center">
           <a class="text-slate-600 hover:text-slate-900 transition-colors" href="#product-features">{{t.index.features}}</a>
           <a class="text-slate-600 hover:text-slate-900 transition-colors" href="#philosophy">{{t.index.philosophy}}</a>
+          <a class="text-slate-600 hover:text-slate-900 transition-colors" href="#faq">{{t.faq.title}}</a>
           <a class="text-slate-600 hover:text-slate-900 transition-colors" href="#download">{{t.index.download}}</a>
           <a class="text-slate-600 hover:text-slate-900 transition-colors" href="#changelog">{{t.index.release_notes}}</a>
         </nav>
@@ -411,79 +460,39 @@
         </div>
       </section>
 
-      <!-- Installation & System Architecture Specs (Light Mode Grid) -->
-      <section id="download" class="py-16">
-        <div class="flex flex-col lg:flex-row gap-12 items-start">
-          <div class="lg:w-5/12 flex flex-col gap-4">
-            <div class="inline-flex items-center gap-2 font-label-mono text-xs text-blue-600 font-semibold tracking-wider uppercase">
-              <span class="h-0.5 w-6 bg-blue-600 rounded-full"></span>
-              <span class="">{{t.index.installation_section}}</span>
+      <section id="faq" class="faq-section" aria-labelledby="faq-title">
+        <h2 id="faq-title" class="inline-flex items-center gap-2 font-label-mono text-xs text-blue-600 font-semibold tracking-wider uppercase">
+          <span class="h-0.5 w-6 bg-blue-600 rounded-full" aria-hidden="true"></span>
+          <span>{{t.faq.section}}</span>
+        </h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>{{t.faq.performance_question}}</summary>
+            <div class="faq-answer">
+              <p>{{t.faq.performance_answer}}</p>
+              <p>{{t.faq.transfer_example}}</p>
             </div>
-            <h2 class="font-headline-lg text-2xl sm:text-headline-lg text-slate-900 font-bold tracking-tight">
-              {{t.index.lightweight_ready_to_go}}
-            </h2>
-            <p class="font-body-md text-slate-600 leading-relaxed text-sm">
-              {{t.index.choose_the_installer_for_your_platform_releases}}
-            </p>
-            <div class="mt-4 flex flex-col gap-3">
-              <a class="inline-flex items-center justify-between p-4 rounded-xl bg-white hover:bg-blue-50/40 border border-slate-200 hover:border-blue-300 shadow-sm transition-all group" href="https://github.com/DYD-Tech/superlight-browser/releases/latest/download/SuperlightBrowser-Setup.msi">
-                <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                    <svg width="22" height="22" class="site-icon text-[22px]" fill="currentColor" aria-hidden="true"><use href="#icon-desktop_windows"/></svg>
-                  </div>
-                  <div class="flex flex-col text-left">
-                    <span class="text-sm font-semibold text-slate-900">SuperlightBrowser-Setup.msi</span>
-                    <span class="font-label-mono text-xs text-slate-500">{{t.index.x64_installer_windows_10_11}}<span data-release-version="windows"></span></span>
-                  </div>
-                </div>
-                <svg width="24" height="24" class="site-icon text-slate-400 group-hover:text-blue-600 transition-colors" fill="currentColor" aria-hidden="true"><use href="#icon-download"/></svg>
-              </a>
-              <a class="inline-flex items-center justify-between p-4 rounded-xl bg-white hover:bg-blue-50/40 border border-slate-200 hover:border-blue-300 shadow-sm transition-all group" href="{{t.index.android_apk_url}}" data-android-download>
-                <div class="flex items-center gap-3">
-                  <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                    <svg width="22" height="22" class="site-icon text-[22px]" fill="currentColor" aria-hidden="true"><use href="#icon-phone_android"/></svg>
-                  </div>
-                  <div class="flex flex-col text-left">
-                    <span class="text-sm font-semibold text-slate-900">SuperlightBrowser-android.apk</span>
-                    <span class="font-label-mono text-xs text-slate-500">{{t.index.android_installer_android_8_0}}<span data-release-version="android"></span></span>
-                  </div>
-                </div>
-                <svg width="24" height="24" class="site-icon text-slate-400 group-hover:text-blue-600 transition-colors" fill="currentColor" aria-hidden="true"><use href="#icon-download"/></svg>
-              </a>
+          </details>
+          <details class="faq-item">
+            <summary>{{t.faq.data_question}}</summary>
+            <div class="faq-answer">
+              <p>{{t.faq.data_answer}}</p>
+              <p>{{t.faq.portability}}</p>
             </div>
-          </div>
-          <!-- Specs Table Grid (Clean white surface cards) -->
-          <div class="lg:w-7/12 w-full grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex flex-col gap-2 hover:border-blue-300 transition-all">
-              <svg width="24" height="24" class="site-icon text-blue-600 text-[24px]" fill="currentColor" aria-hidden="true"><use href="#icon-desktop_windows"/></svg>
-              <span class="font-label-mono text-xs text-slate-400 uppercase mt-2 font-medium">OS Compatibility</span>
-              <span class="font-headline-sm text-lg font-bold text-slate-900">Windows 10 / 11</span>
-              <span class="font-body-sm text-slate-500">{{t.index.native_64_bit_x64_support_with_controls}}</span>
+          </details>
+          <details class="faq-item">
+            <summary>{{t.faq.price_question}}</summary>
+            <div class="faq-answer">
+              <p>{{t.faq.price_answer}}</p>
             </div>
-            <div class="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex flex-col gap-2 hover:border-sky-300 transition-all">
-              <svg width="24" height="24" class="site-icon text-sky-600 text-[24px]" fill="currentColor" aria-hidden="true"><use href="#icon-code"/></svg>
-              <span class="font-label-mono text-xs text-slate-400 uppercase mt-2 font-medium">Rendering Engine</span>
-              <span class="font-headline-sm text-lg font-bold text-slate-900">Edge WebView2</span>
-              <span class="font-body-sm text-slate-500">{{t.index.uses_the_shared_system_runtime_to_avoid}}</span>
-            </div>
-            <div class="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex flex-col gap-2 hover:border-indigo-300 transition-all">
-              <svg width="24" height="24" class="site-icon text-indigo-600 text-[24px]" fill="currentColor" aria-hidden="true"><use href="#icon-devices"/></svg>
-              <span class="font-label-mono text-xs text-slate-400 uppercase mt-2 font-medium">Cross Platform</span>
-              <span class="font-headline-sm text-lg font-bold text-slate-900">{{t.index.independent_releases}}</span>
-              <span class="font-body-sm text-slate-500">{{t.index.windows_and_android_evolve_on_their_own}}</span>
-            </div>
-            <div class="p-6 rounded-2xl bg-white border border-slate-200/90 shadow-sm flex flex-col gap-2 hover:border-emerald-300 transition-all">
-              <svg width="24" height="24" class="site-icon text-emerald-600 text-[24px]" fill="currentColor" aria-hidden="true"><use href="#icon-security"/></svg>
-              <span class="font-label-mono text-xs text-slate-400 uppercase mt-2 font-medium">Local Data Control</span>
-              <span class="font-headline-sm text-lg font-bold text-slate-900">{{t.index.your_data_your_control}}</span>
-              <span class="font-body-sm text-slate-500">{{t.index.bounded_disk_cache_with_no_mandatory_cloud}}</span>
-            </div>
-          </div>
+          </details>
         </div>
       </section>
 
+
+
       <!-- Bottom CTA Banner (Bright Gradient Card) -->
-      <section class="home-download-cta pt-10 pb-20">
+      <section id="download" class="home-download-cta pt-10 pb-20">
         <div class="relative rounded-3xl overflow-hidden bg-gradient-to-b from-blue-50/80 via-white to-blue-50/40 border border-blue-200/80 p-10 lg:p-16 text-center shadow-lg backdrop-blur-xl">
           <!-- Glow Accents inside Banner -->
           <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-blue-100/50 rounded-full blur-[90px] pointer-events-none"></div>
@@ -549,7 +558,6 @@
     window.addEventListener('pageshow', updateHeaderBackground);
     updateHeaderBackground();
   </script>
-  <script src="assets/mobile-home-preview/embed.js" defer></script>
   <script src="assets/release-versions.js" defer></script>
 </body>
 </html>
