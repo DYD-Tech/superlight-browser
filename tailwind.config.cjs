@@ -206,6 +206,6 @@ const theme = {
 
 module.exports = {
   ...theme,
-  content: ['./src/**/*.html', './web/assets/**/*.html'],
+  content: ['./src/**/*.html'],
   plugins: [require('@tailwindcss/forms'), require('@tailwindcss/container-queries')],
 };

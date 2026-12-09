@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const workspace = fileURLToPath(new URL('../../', import.meta.url));
 const android = 'superlight-browser-android';
 const rust = 'superlight-browser-rust';
-const assets = join(workspace, 'superlight-browser-site/web/assets/feature-previews');
+const assets = join(workspace, 'superlight-browser-site/preview-sources/feature-previews');
 
 // Preserve the Lab paths so its relative application assets resolve without rewrites.
 const androidLab = [
@@ -33,7 +33,7 @@ const desktopHome = ['index.html', 'home.html', 'home.en.html', 'home.init.js', 
 
 await Promise.all(desktopHome.map(async file => {
   const source = join(workspace, rust, 'tools/ui-lab/scenes/home', file);
-  const target = join(workspace, 'superlight-browser-site/web/assets/desktop-home-preview', file);
+  const target = join(workspace, 'superlight-browser-site/preview-sources/desktop-home-preview', file);
   if (file === 'index.html') {
     // The homepage crops its hero window at 960 × 630.
     const wrapper = await readFile(source, 'utf8');

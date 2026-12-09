@@ -2,6 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 
+const sourceRoot = new URL('../preview-sources/', import.meta.url);
 const assetRoot = new URL('../web/assets/', import.meta.url);
 const features = process.argv.includes('--features');
 const output = new URL(features ? 'feature-images/' : 'hero-previews/', assetRoot);
@@ -47,7 +48,7 @@ try {
           await route.abort();
           return;
         }
-        const file = new URL(url.pathname.slice(1), assetRoot);
+        const file = new URL(url.pathname.slice(1), sourceRoot);
         await route.fulfill({ path: fileURLToPath(file) });
       });
       const page = await context.newPage();
