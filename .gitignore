@@ -19,3 +19,4 @@ node_modules/
 
 # Generated bilingual pages; edit src/pages and src/locales.
 /web/*.html
+!/web/404.html
