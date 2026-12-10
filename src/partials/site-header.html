@@ -1,0 +1,28 @@
+  <header class="site-header fixed top-0 w-full z-50">
+    <div class="site-header__inner flex items-center justify-between gap-6">
+      <div class="flex items-center gap-8">
+        <a class="flex items-center gap-2.5 group" href="index{{suffix}}.html">
+          <img src="assets/brand-mark.svg" alt="" class="w-7 h-7 object-contain">
+          <div class="flex flex-col">
+            <span class="font-headline-md text-[20px] tracking-tight font-bold text-slate-900">Superlight</span>
+          </div>
+        </a>
+        <nav aria-label="{{t.index.main_navigation}}" class="site-header__menu hidden items-center">
+          <a class="text-slate-600 hover:text-slate-900 transition-colors" href="{{homePrefix}}#product-features">{{t.index.features}}</a>
+          <a class="text-slate-600 hover:text-slate-900 transition-colors" href="{{homePrefix}}#philosophy">{{t.index.philosophy}}</a>
+          <a class="text-slate-600 hover:text-slate-900 transition-colors" href="{{homePrefix}}#faq">{{t.faq.title}}</a>
+          <a data-extension {{extensionCurrent}} class="text-slate-600 hover:text-slate-900 transition-colors" href="extension{{suffix}}.html">{{t.extension.nav}}</a>
+          <a data-download {{downloadCurrent}} class="text-slate-600 hover:text-slate-900 transition-colors" href="download{{suffix}}.html">{{t.index.download}}</a>
+        </nav>
+      </div>
+      <div class="header-actions flex items-center gap-3">
+        <div class="flex items-center gap-2">
+          <a class="site-header__lab inline-flex items-center gap-1.5 py-1.5 text-slate-600 hover:text-blue-600 transition-colors" href="https://dydlab.com" aria-label="{{t.index.dyd_lab}}" rel="noopener noreferrer" target="_blank">
+            <span class="">{{t.index.dyd_lab}}</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-slate-400" aria-hidden="true"><path d="M13 5h6v6m0-6-9 9"/><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
+          </a>
+        </div>
+        {{> language-picker}}
+      </div>
+    </div>
+  </header>

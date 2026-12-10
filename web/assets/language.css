@@ -15,7 +15,6 @@ html[lang=en] .philosophy-heading{max-width:62rem}
 .feature-cards>div>div:last-child{min-height:64px;gap:12px}
 #download a>div{min-width:0}
 #download a .text-left{min-width:0;overflow-wrap:anywhere}
-html[lang=en] #features h1{line-height:1.08}
 @media(max-width:1023px){
  .feature-cards{grid-template-columns:1fr}
  .feature-cards>div{padding:28px}

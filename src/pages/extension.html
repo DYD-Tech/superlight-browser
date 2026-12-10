@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="{{htmlLang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{t.extension.title}} · Superlight</title>
+  <meta name="description" content="{{t.extension.description}}">
+  <meta name="theme-color" content="#faf8ff">
+  <link rel="canonical" href="https://browser.dydlab.com/extension{{suffix}}.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://browser.dydlab.com/extension.html">
+  <link rel="alternate" hreflang="en" href="https://browser.dydlab.com/extension.en.html">
+  <link rel="icon" href="assets/brand-logo.png" type="image/png">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/language.css">
+  <link rel="stylesheet" href="assets/site-header.css">
+  <link rel="stylesheet" href="assets/site-hero.css">
+  <link rel="stylesheet" href="assets/extension.css">
+  <script src="assets/language.js"></script>
+  <script src="assets/site-header.js" defer></script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased selection:bg-primary selection:text-white min-h-screen">
+  {{> site-header}}
+  <main class="w-full bg-[#faf8ff]">
+    <section class="ext-hero">
+      <div class="ext-wrap ext-hero-grid">
+        <div class="hero__copy">
+          <div class="hero__text">
+            <h1 class="hero__title text-slate-900">{{t.extension.title}}</h1>
+            <p class="hero__lede text-slate-600">{{t.extension.description}}</p>
+          </div>
+          <div class="hero__actions">
+            <a class="bg-blue-600 text-white hover:bg-blue-700 transition-colors" href="#install">{{t.extension.choose}}</a>
+          </div>
+        </div>
+        <figure class="ext-demo rounded-3xl bg-gradient-to-b from-blue-50/80 via-white to-blue-50/40 border border-blue-200/80 shadow-lg">
+          <figcaption class="font-headline-sm text-base font-bold text-slate-900">{{t.extension.zones}}</figcaption>
+          <div class="ext-zones">
+            <div><b aria-hidden="true">−10s</b><span>{{t.extension.left}}</span></div>
+            <div><b aria-hidden="true">▶</b><span>{{t.extension.center}}</span></div>
+            <div><b aria-hidden="true">+10s</b><span>{{t.extension.right}}</span></div>
+          </div>
+          <p>{{t.extension.swipe}}</p>
+        </figure>
+      </div>
+    </section>
+    <section id="install" class="ext-wrap ext-install" aria-labelledby="install-title">
+      <h2 id="install-title" class="font-headline-lg text-2xl sm:text-headline-lg text-slate-900 font-bold tracking-tight mb-4">{{t.extension.install}}</h2>
+      {{> extension-install}}
+    </section>
+  </main>
+  <footer class="ext-footer bg-white border-t border-slate-200 text-xs font-medium text-slate-600">
+    <div class="ext-wrap">
+      <a href="index{{suffix}}.html">{{t.extension.home}}</a>
+      <a href="https://dydlab.com/">{{t.extension.developer}}</a>
+    </div>
+  </footer>
+</body>
+</html>

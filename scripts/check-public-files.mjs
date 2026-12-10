@@ -4,8 +4,8 @@ const publicRoot = new URL('../web/', import.meta.url);
 // Any new public file type or directory should be an explicit publishing decision.
 const publicPaths = [
   /^404\.html$/,
-  /^(index|privacy|terms)(\.en)?\.html$/,
-  /^assets\/(brand-logo\.png|brand-mark\.svg|feature-gallery\.css|language\.(css|js)|legal\.css|release-versions\.js|site\.css)$/,
+  /^(index|privacy|terms|extension|download)(\.en)?\.html$/,
+  /^assets\/(brand-logo\.png|brand-mark\.svg|feature-gallery\.css|extension\.css|download\.css|site-header\.(css|js)|site-hero\.css|language\.(css|js)|legal\.css|release-versions\.js|site\.css)$/,
   /^assets\/(feature-images|hero-previews)\/[a-z-]+\.(en|zh)\.webp$/,
   /^assets\/fonts\/(fonts\.css|[a-z0-9-]+\.woff2|[A-Za-z0-9.-]+\.txt)$/,
 ];

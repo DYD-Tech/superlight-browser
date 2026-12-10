@@ -46,7 +46,7 @@ GitHub Pages 的 Build and deployment / Source 选择 **GitHub Actions**。工�
 
 ## 中英文页面
 
-页面结构只维护 `src/pages/` 下的首页、隐私政策、使用条款三个模板；语言菜单共用 `src/partials/language-picker.html`。中文与英文文案分别保存在 `src/locales/zh.json` 和 `src/locales/en.json`，两份文案使用相同的键。模板用 `{{t.文案键}}` 引用文案，构建时自动进行 HTML 转义。Android 下载地址也放在这对文案里（`index.android_apk_url`），中英文都先写 GitHub latest。中文页由 `web/assets/release-versions.js` 在能连上 Gitee 时改成最新发行附件，换标签不用改网站源文件。
+页面结构只维护 `src/pages/` 下的首页、隐私政策、使用条款、扩展介绍和下载页模板；语言菜单共用 `src/partials/language-picker.html`。 首页和扩展页共用 `src/partials/site-header.html`、`web/assets/site-header.css` 和 `web/assets/site-header.js`。中文与英文文案分别保存在 `src/locales/zh.json` 和 `src/locales/en.json`，两份文案使用相同的键。模板用 `{{t.文案键}}` 引用文案，构建时自动进行 HTML 转义。Android 下载地址也放在这对文案里（`index.android_apk_url`），中英文都先写 GitHub latest。中文页由 `web/assets/release-versions.js` 在能连上 Gitee 时改成最新发行附件，换标签不用改网站源文件。
 
 运行 `npm run build` 先生成中英文静态页面，再构建共享 CSS。构建使用 Node 自带的文件 API，不增加模板库依赖。缺少翻译或残留模板标记会中止构建。输出的 `web/*.html` 已忽略，请勿手动编辑；修改后的本地预览也需要重新构建。
 

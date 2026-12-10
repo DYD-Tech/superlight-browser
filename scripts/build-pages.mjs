@@ -7,6 +7,8 @@ const escapeHtml = value => value.replace(/[&<>"']/g, character => ({
 })[character]);
 
 const languagePicker = await read("src/partials/language-picker.html");
+const siteHeader = await read("src/partials/site-header.html");
+const extensionInstall = await read("src/partials/extension-install.html");
 const featureGallery = await read("src/partials/feature-gallery.html");
 const translations = {
   zh: JSON.parse(await read("src/locales/zh.json")),
@@ -16,9 +18,11 @@ if (JSON.stringify(Object.keys(translations.zh).sort()) !== JSON.stringify(Objec
   throw new Error("Chinese and English translation keys must match.");
 }
 
-for (const page of ["index", "privacy", "terms"]) {
+for (const page of ["index", "privacy", "terms", "extension", "download"]) {
   const template = (await read(`src/pages/${page}.html`))
+    .replaceAll("{{> site-header}}", siteHeader.trim())
     .replaceAll("{{> language-picker}}", languagePicker)
+    .replaceAll("{{> extension-install}}", extensionInstall.trim())
     .replaceAll("        {{> feature-gallery}}", featureGallery.trimEnd());
   for (const language of ["zh", "en"]) {
     const values = {
@@ -26,6 +30,9 @@ for (const page of ["index", "privacy", "terms"]) {
       language,
       htmlLang: language === "zh" ? "zh-CN" : "en",
       suffix: language === "zh" ? "" : ".en",
+      homePrefix: page === "index" ? "" : language === "zh" ? "index.html" : "index.en.html",
+      downloadCurrent: page === "download" ? 'aria-current="page"' : "",
+      extensionCurrent: page === "extension" ? 'aria-current="page"' : "",
       zhCurrent: language === "zh" ? 'aria-current="true"' : "",
       enCurrent: language === "en" ? 'aria-current="true"' : "",
     };
@@ -42,4 +49,4 @@ for (const page of ["index", "privacy", "terms"]) {
     await writeFile(new URL(`web/${page}${values.suffix}.html`, root), html);
   }
 }
-console.log("Built 3 shared templates in Chinese and English.");
+console.log("Built 5 shared templates in Chinese and English.");

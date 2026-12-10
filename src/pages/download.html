@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="{{htmlLang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{t.download.title}} · Superlight</title>
+  <meta name="description" content="{{t.download.description}}">
+  <meta name="theme-color" content="#faf8ff">
+  <link rel="canonical" href="https://browser.dydlab.com/download{{suffix}}.html">
+  <link rel="alternate" hreflang="zh-CN" href="https://browser.dydlab.com/download.html">
+  <link rel="alternate" hreflang="en" href="https://browser.dydlab.com/download.en.html">
+  <link rel="icon" href="assets/brand-logo.png" type="image/png">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/language.css">
+  <link rel="stylesheet" href="assets/site-header.css">
+  <link rel="stylesheet" href="assets/site-hero.css">
+  <link rel="stylesheet" href="assets/download.css">
+  <script src="assets/language.js"></script>
+  <script src="assets/site-header.js" defer></script>
+  <script src="assets/release-versions.js" defer></script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased min-h-screen">
+  {{> site-header}}
+  <main class="bg-[#faf8ff]">
+    <section class="download-hero">
+      <div class="download-wrap">
+        <div class="hero__copy">
+          <div class="hero__text">
+            <h1 class="hero__title text-slate-900">{{t.download.title}}</h1>
+            <p class="hero__lede text-slate-600">{{t.download.description}}</p>
+          </div>
+        </div>
+        <div class="download-platforms">
+          <article class="rounded-3xl bg-gradient-to-b from-blue-50/80 via-white to-blue-50/40 border border-blue-200/80 shadow-lg">
+            <h2 class="font-headline-lg text-2xl font-bold text-slate-900">Windows</h2>
+            <div class="hero__actions">
+              <a class="bg-blue-600 text-white hover:bg-blue-700 transition-colors" href="https://github.com/DYD-Tech/superlight-browser/releases/latest/download/SuperlightBrowser-Setup.msi">{{t.index.download_for_windows_2}}</a>
+            </div>
+            <p class="text-xs font-label-mono text-slate-500">MSI<span data-release-version="windows"></span></p>
+            <p class="text-sm text-slate-600">{{t.download.windows_requirements}}</p>
+          </article>
+          <article class="rounded-3xl bg-gradient-to-b from-blue-50/80 via-white to-blue-50/40 border border-blue-200/80 shadow-lg">
+            <h2 class="font-headline-lg text-2xl font-bold text-slate-900">Android</h2>
+            <div class="hero__actions">
+              <a class="bg-blue-600 text-white hover:bg-blue-700 transition-colors" href="{{t.index.android_apk_url}}" data-android-download>{{t.index.download_for_android_2}}</a>
+            </div>
+            <p class="text-xs font-label-mono text-slate-500">APK<span data-release-version="android"></span></p>
+            <p class="text-sm text-slate-600">{{t.download.android_requirements}}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="download-wrap download-extensions" id="extensions" aria-labelledby="extension-title">
+      <h2 id="extension-title" class="font-headline-lg text-2xl sm:text-headline-lg text-slate-900 font-bold tracking-tight">{{t.extension.title}}</h2>
+      <p class="text-slate-600">{{t.extension.description}}</p>
+      {{> extension-install}}
+      <a class="download-details text-blue-600 hover:text-blue-700 text-sm font-medium" href="extension{{suffix}}.html">{{t.download.extension_details}} <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+  <footer class="bg-white border-t border-slate-200 text-xs font-medium text-slate-600">
+    <div class="download-wrap download-footer"><a href="index{{suffix}}.html">{{t.extension.home}}</a><a href="https://dydlab.com/">{{t.extension.developer}}</a></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,71 @@
+:root { --site-hero-background: linear-gradient(to bottom, #faf8ff00 76%, #faf8ff 100%),
+        radial-gradient(ellipse 62% 62% at 74% 54%, #e1eaff 0%, #f8f7ff 76%, #faf8ff 100%); }
+
+.hero__copy {
+  display: grid;
+  justify-items: start;
+  min-width: 0;
+  font-family: "Google Sans Flex", Geist, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.hero__text {
+  display: grid;
+  grid-template-columns: minmax(0, max-content);
+  max-inline-size: 100%;
+}
+.hero__title {
+  font-family: "Google Sans Flex", Outfit, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: clamp(2.375rem, 4.4vw, 3.375rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+html[lang="zh-CN"] .hero__title { letter-spacing: -.02em; }
+html[lang="en"] .hero__title { line-height: 1.08; }
+.hero__lede {
+  margin-top: 1.125rem;
+  inline-size: 0;
+  min-inline-size: 100%;
+  font-size: clamp(1rem, 1.5vw, 1.1875rem);
+  line-height: 1.55;
+  text-wrap: wrap;
+  text-align: justify;
+  text-align-last: start;
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.625rem;
+  font-size: .875rem;
+  font-weight: 550;
+  line-height: 1.35;
+}
+.hero__actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.875rem;
+  min-inline-size: 9.25rem;
+  padding-inline: 1.1rem;
+  border-radius: 999px;
+}
+@media (max-width: 26.25rem) {
+  html[lang="en"] .hero__actions { display: grid; }
+}
+@media (min-width: 1024px) {
+  html[lang="en"] .hero__title { font-size: clamp(2.625rem, 3.9vw, 3.125rem); }
+}
+@media (min-width: 1024px) {
+  html[lang="en"] .hero__lede { font-size: clamp(1.0625rem, 1.45vw, 1.15625rem); }
+}
+@media (width < 1200px) {
+  html[lang="en"] .hero__lede {
+    text-align: start;
+    text-wrap: balance;
+  }
+}
+
+@media (1024px <= width < 1200px) {
+  html[lang="zh-CN"] .hero__actions { font-size: .8125rem; }
+}

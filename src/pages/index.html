@@ -13,22 +13,15 @@
   <link rel="preload" href="assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site-header.css">
+  <link rel="stylesheet" href="assets/site-hero.css">
   <link rel="stylesheet" href="assets/feature-gallery.css">
   <style>
     html, body { margin: 0; padding: 0; }
     body { overscroll-behavior: none; }
-    .site-header {
-      background-color: transparent;
-      box-shadow: 0 1px 0 transparent;
-    }
-    .site-header[data-scrolled] {
-      background-color: #faf8ff;
-      box-shadow: 0 1px 0 rgb(15 23 42 / 8%);
-    }
     main > :first-child { margin-top: 0 !important; }
     main > :last-child { margin-bottom: 0 !important; }
 
-    .site-header__inner,
     .hero__layout,
     #product-features,
     #philosophy,
@@ -38,90 +31,18 @@
       width: min(71.25rem, calc(100% - 2 * clamp(1.5rem, 4vw, 3rem)));
       margin-inline: auto;
     }
-    .site-header__inner { position: relative; height: 4rem; }
-    .site-header__menu {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      gap: clamp(1.25rem, 2.1vw, 2rem);
-      white-space: nowrap;
-    }
-    .site-header__menu a,
-    .site-header__lab {
-      font: 400 1rem/1.4 "Google Sans Flex", Geist, "PingFang SC", "Microsoft YaHei", sans-serif;
-    }
-    .site-header .language-picker summary {
-      border-color: transparent;
-      border-radius: 50%;
-      background: transparent;
-    }
-    .site-header .language-picker summary:hover,
-    .site-header .language-picker[open] summary { background: rgb(37 99 235 / 7%); }
     .hero {
       display: grid;
       align-items: center;
       min-block-size: 100svh;
       padding-top: 4rem;
-      background:
-        linear-gradient(to bottom, #faf8ff00 76%, #faf8ff 100%),
-        radial-gradient(ellipse 62% 62% at 74% 54%, #e1eaff 0%, #f8f7ff 76%, #faf8ff 100%);
+      background: var(--site-hero-background);
     }
     .hero__layout {
       display: grid;
       align-items: center;
       gap: clamp(2rem, 4vw, 3.5rem);
       padding-block: 2.75rem 3.75rem;
-    }
-    .hero__copy {
-      display: grid;
-      justify-items: start;
-      min-width: 0;
-      font-family: "Google Sans Flex", Geist, "PingFang SC", "Microsoft YaHei", sans-serif;
-    }
-    .hero__text {
-      display: grid;
-      grid-template-columns: minmax(0, max-content);
-      max-inline-size: 100%;
-    }
-    .hero__title {
-      font-family: "Google Sans Flex", Outfit, "PingFang SC", "Microsoft YaHei", sans-serif;
-      font-size: clamp(2.375rem, 4.4vw, 3.375rem);
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -.035em;
-      text-wrap: balance;
-    }
-    html[lang="zh-CN"] .hero__title { letter-spacing: -.02em; }
-    .hero__lede {
-      margin-top: 1.125rem;
-      inline-size: 0;
-      min-inline-size: 100%;
-      font-size: clamp(1rem, 1.5vw, 1.1875rem);
-      line-height: 1.55;
-      text-wrap: wrap;
-      text-align: justify;
-      text-align-last: start;
-    }
-    .hero__actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .75rem;
-      margin-top: 1.625rem;
-      font-size: .875rem;
-      font-weight: 550;
-      line-height: 1.35;
-    }
-    .hero__actions a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 2.875rem;
-      min-inline-size: 9.25rem;
-      padding-inline: 1.1rem;
-      border-radius: 999px;
-    }
-    @media (max-width: 26.25rem) {
-      html[lang="en"] .hero__actions { display: grid; }
     }
     .hero__stage { position: relative; min-width: 0; padding: 0 8% 12%; }
     .hero__preview {
@@ -156,8 +77,6 @@
         padding-block: clamp(2.5rem, 6vh, 3.5rem) clamp(3.5rem, 8vh, 5.5rem);
       }
       .hero__copy { padding-bottom: 4rem; }
-      html[lang="en"] .hero__title { font-size: clamp(2.625rem, 3.9vw, 3.125rem); }
-      html[lang="en"] .hero__lede { font-size: clamp(1.0625rem, 1.45vw, 1.15625rem); }
       .hero__stage {
         padding: 0 8% 13.75% 0;
         inset-inline-start: calc(-1 * clamp(0px, (100vw - 1024px) / 9, 24px));
@@ -177,7 +96,6 @@
       }
       .superlight-desktop-preview .browser-window-canvas { aspect-ratio: 536 / 343; }
       #superlight-mobile-preview { width: 28.6%; }
-      .site-header__menu { display: flex; }
     }
     @media (min-width: 1024px) and (max-height: 760px) {
       .hero__layout { padding-block: 2.25rem 3.25rem; }
@@ -185,14 +103,7 @@
     @media (1024px <= width < 1200px) {
       .hero__layout { gap: 2rem; }
       .hero__actions a { padding-inline: .875rem; }
-      html[lang="zh-CN"] .hero__actions { font-size: .8125rem; }
       html[lang="zh-CN"] .hero__actions a { padding-inline: .1875rem; }
-    }
-    @media (width < 1200px) {
-      html[lang="en"] .hero__lede {
-        text-align: start;
-        text-wrap: balance;
-      }
     }
     @media (min-width: 1200px) {
       html[lang="en"] .hero__copy { grid-template-columns: minmax(0, max-content); }
@@ -312,34 +223,7 @@
     <symbol id="icon-verified" viewBox="0 -960 960 960"><path d="m344-60-76-128-144-32 14-148-98-112 98-112-14-148 144-32 76-128 136 58 136-58 76 128 144 32-14 148 98 112-98 112 14 148-144 32-76 128-136-58-136 58Zm34-102 102-44 104 44 56-96 110-26-10-112 74-84-74-86 10-112-110-24-58-96-102 44-104-44-56 96-110 24 10 112-74 86 74 84-10 114 110 24 58 96Zm102-318Zm-42 142 226-226-56-58-170 170-86-84-56 56 142 142Z"/></symbol>
   </svg>
 
-  <header class="site-header fixed top-0 w-full z-50">
-    <div class="site-header__inner flex items-center justify-between gap-6">
-      <div class="flex items-center gap-8">
-        <a class="flex items-center gap-2.5 group" href="index{{suffix}}.html">
-          <img src="assets/brand-mark.svg" alt="" class="w-7 h-7 object-contain">
-          <div class="flex flex-col">
-            <span class="font-headline-md text-[20px] tracking-tight font-bold text-slate-900">Superlight</span>
-          </div>
-        </a>
-        <nav aria-label="{{t.index.main_navigation}}" class="site-header__menu hidden items-center">
-          <a class="text-slate-600 hover:text-slate-900 transition-colors" href="#product-features">{{t.index.features}}</a>
-          <a class="text-slate-600 hover:text-slate-900 transition-colors" href="#philosophy">{{t.index.philosophy}}</a>
-          <a class="text-slate-600 hover:text-slate-900 transition-colors" href="#faq">{{t.faq.title}}</a>
-          <a class="text-slate-600 hover:text-slate-900 transition-colors" href="#download">{{t.index.download}}</a>
-          <a class="text-slate-600 hover:text-slate-900 transition-colors" href="#changelog">{{t.index.release_notes}}</a>
-        </nav>
-      </div>
-      <div class="header-actions flex items-center gap-3">
-        <div class="flex items-center gap-2">
-          <a class="site-header__lab inline-flex items-center gap-1.5 py-1.5 text-slate-600 hover:text-blue-600 transition-colors" href="https://dydlab.com" rel="noopener noreferrer" target="_blank">
-            <span class="">{{t.index.dyd_lab}}</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-slate-400" aria-hidden="true"><path d="M13 5h6v6m0-6-9 9"/><path d="M19 13v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
-          </a>
-        </div>
-        {{> language-picker}}
-      </div>
-    </div>
-  </header>
+  {{> site-header}}
 
   <main class="w-full bg-[#faf8ff]">
     <div class="flex flex-col w-full relative overflow-hidden">
@@ -506,16 +390,7 @@
             <p class="font-body-lg text-slate-600 mb-9 max-w-xl text-base">
               {{t.index.enjoy_a_clean_borderless_browsing_experience_download}}
             </p>
-            <div class="flex flex-col sm:flex-row items-center gap-3.5 w-full sm:w-auto">
-              <a class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-blue-600 text-white font-medium text-sm shadow-[0_4px_24px_rgba(37,99,235,0.3)] hover:bg-blue-700 hover:shadow-[0_6px_28px_rgba(37,99,235,0.4)] transition-all group" href="https://github.com/DYD-Tech/superlight-browser/releases/latest/download/SuperlightBrowser-Setup.msi">
-                <svg width="20" height="20" class="site-icon text-[20px] transition-transform group-hover:-translate-y-0.5" fill="currentColor" aria-hidden="true"><use href="#icon-desktop_windows"/></svg>
-                <span class="font-semibold">{{t.index.download_for_windows_2}}</span>
-              </a>
-              <a class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-medium text-sm border border-slate-200 hover:border-slate-300 shadow-sm transition-all group" href="{{t.index.android_apk_url}}" data-android-download>
-                <svg width="20" height="20" class="site-icon text-[20px] text-blue-600 transition-transform group-hover:-translate-y-0.5" fill="currentColor" aria-hidden="true"><use href="#icon-phone_android"/></svg>
-                <span class="font-semibold">{{t.index.download_for_android_2}}</span>
-              </a>
-            </div>
+            <a class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-4 rounded-xl bg-blue-600 text-white font-semibold text-sm shadow-[0_4px_24px_rgba(37,99,235,0.3)] hover:bg-blue-700 transition-colors" href="download{{suffix}}.html">{{t.download.visit}}</a>
             <div class="mt-8 font-label-mono text-xs text-slate-500">{{t.index.superlight_borderless_browsing_official_downloads_and_updates}}</div>
           </div>
         </div>
@@ -542,6 +417,7 @@
           </a>
         </nav>
         <nav aria-label="{{t.index.legal_information}}" class="site-footer__legal">
+          <a class="text-xs font-medium text-slate-600 hover:text-blue-600 transition-colors" href="extension{{suffix}}.html">{{t.extension.link}}</a>
           <a class="text-xs font-medium text-slate-600 hover:text-blue-600 transition-colors" href="privacy{{suffix}}.html">{{t.index.privacy_policy}}</a>
           <a class="text-xs font-medium text-slate-600 hover:text-blue-600 transition-colors" href="terms{{suffix}}.html">{{t.index.terms_of_use}}</a>
         </nav>
@@ -549,15 +425,7 @@
     </div>
   </footer>
 
-  <script>
-    const siteHeader = document.querySelector('.site-header');
-    const updateHeaderBackground = () => {
-      siteHeader.toggleAttribute('data-scrolled', window.scrollY > 0);
-    };
-    window.addEventListener('scroll', updateHeaderBackground, { passive: true });
-    window.addEventListener('pageshow', updateHeaderBackground);
-    updateHeaderBackground();
-  </script>
+  <script src="assets/site-header.js" defer></script>
   <script src="assets/release-versions.js" defer></script>
 </body>
 </html>
