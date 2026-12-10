@@ -6,14 +6,15 @@
   <title>{{t.extension.title}} · Superlight</title>
   <meta name="description" content="{{t.extension.description}}">
   <meta name="theme-color" content="#faf8ff">
-  <link rel="canonical" href="https://browser.dydlab.com/extension{{suffix}}.html">
-  <link rel="alternate" hreflang="zh-CN" href="https://browser.dydlab.com/extension.html">
-  <link rel="alternate" hreflang="en" href="https://browser.dydlab.com/extension.en.html">
+  <link rel="canonical" href="{{canonical}}">
+  <link rel="alternate" hreflang="zh-CN" href="{{alternateZh}}">
+  <link rel="alternate" hreflang="en" href="{{alternateEn}}">
   <link rel="icon" href="assets/brand-logo.png" type="image/png">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/language.css">
   <link rel="stylesheet" href="assets/site-header.css">
+  <link rel="stylesheet" href="assets/site-footer.css">
   <link rel="stylesheet" href="assets/site-hero.css">
   <link rel="stylesheet" href="assets/extension.css">
   <script src="assets/language.js"></script>
@@ -49,11 +50,6 @@
       {{> extension-install}}
     </section>
   </main>
-  <footer class="ext-footer bg-white border-t border-slate-200 text-xs font-medium text-slate-600">
-    <div class="ext-wrap">
-      <a href="index{{suffix}}.html">{{t.extension.home}}</a>
-      <a href="https://dydlab.com/">{{t.extension.developer}}</a>
-    </div>
-  </footer>
+  {{> site-footer}}
 </body>
 </html>

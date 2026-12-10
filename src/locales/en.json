@@ -193,5 +193,19 @@
   "download.windows_requirements": "Windows 10 or 11 (64-bit). WebView2 Runtime is built into Windows 11 and is preinstalled on most Windows 10 devices.",
   "download.android_requirements": "Android 8.0 or later.",
   "download.extension_details": "See how the extension works",
-  "download.visit": "Go to downloads"
+  "download.visit": "Go to downloads",
+  "footer.websites": "Websites",
+  "footer.apps": "Apps",
+  "footer.games": "Games",
+  "footer.development": "Development",
+  "footer.prism": "Prism Directory",
+  "footer.tingxiang": "Tingxiang Shuixie",
+  "footer.visa_photo_editor": "US Visa Photo Editor",
+  "footer.browser": "Superlight Browser",
+  "footer.note": "Superlight Note",
+  "footer.video_touch_controls": "Superlight Video Touch Controls",
+  "footer.nes": "NES Emulator",
+  "not_found.title": "Page not found",
+  "not_found.description": "The link may be incorrect or the page may have moved.",
+  "not_found.home": "Back to home"
 }

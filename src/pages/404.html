@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="{{htmlLang}}" data-not-found>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#faf8ff">
+  <title>{{t.not_found.title}} · Superlight Browser</title>
+  <base href="/">
+  <script>
+    const base = document.querySelector("base");
+    if (location.protocol === "file:") {
+      base.href = new URL("./", location.href).href;
+    } else if (["dyd-tech.github.io", "dydlab.com"].includes(location.hostname) &&
+        /^\/superlight-browser(?:\/|$)/.test(location.pathname)) {
+      base.href = "/superlight-browser/";
+    }
+  </script>
+  <link rel="icon" href="assets/brand-logo.png" type="image/png">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/language.css">
+  <link rel="stylesheet" href="assets/site-header.css">
+  <link rel="stylesheet" href="assets/site-footer.css">
+  <link rel="stylesheet" href="assets/site-hero.css">
+  <style>
+    .not-found {
+      display: grid;
+      place-items: center;
+      min-height: 65vh;
+      padding: 8rem 1.5rem 4rem;
+      text-align: center;
+      background: var(--site-hero-background);
+    }
+    .not-found__code {
+      color: #1d4ed8;
+      font-size: clamp(3.5rem, 10vw, 7rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -.06em;
+    }
+    .not-found h1 { margin-top: 1rem; font-size: clamp(1.5rem, 5vw, 2.5rem); }
+    .not-found p:not(.not-found__code) { margin-top: .75rem; }
+    .not-found .hero__actions { justify-content: center; margin-top: 1.5rem; }
+  </style>
+  <script src="assets/language.js"></script>
+  <script src="assets/site-header.js" defer></script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased min-h-screen">
+  {{> site-header}}
+  <main class="not-found">
+    <div>
+      <p class="not-found__code" aria-hidden="true">404</p>
+      <h1 class="font-headline-lg font-bold text-slate-900">{{t.not_found.title}}</h1>
+      <p class="text-slate-600">{{t.not_found.description}}</p>
+      <div class="hero__actions">
+        <a class="bg-blue-600 text-white hover:bg-blue-700 transition-colors" href="index{{suffix}}.html">{{t.not_found.home}}</a>
+      </div>
+    </div>
+  </main>
+  {{> site-footer}}
+</body>
+</html>

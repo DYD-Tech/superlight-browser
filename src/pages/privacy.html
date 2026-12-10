@@ -1,12 +1,36 @@
 <!doctype html>
-<html lang="{{htmlLang}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{t.privacy.privacy_policy_superlight_browser}}</title><link rel="icon" href="assets/brand-logo.png"><link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="assets/legal.css"><link rel="stylesheet" href="assets/language.css"><script src="assets/language.js"></script></head>
-<body><header><div><a href="index{{suffix}}.html"><img src="assets/brand-logo.png" alt=""><strong>{{t.privacy.superlight_browser}}</strong></a><a href="index{{suffix}}.html">{{t.privacy.back_to_home}}</a>{{> language-picker}}</div></header>
-<main><h1>{{t.privacy.privacy_policy}}</h1><p class="date">{{t.privacy.updated_november_19_2026}}</p><article><section><h2>{{t.privacy.scope_and_developer}}</h2><p>{{t.privacy.this_policy_describes_how_superlight_browser_and}}</p></section>
-<section><h2>{{t.privacy.browsing_and_local_data}}</h2><p>{{t.privacy.the_app_stores_settings_bookmarks_history_website}}</p><p>{{t.privacy.private_browsing_does_not_make_you_anonymous}}</p></section>
-<section><h2>{{t.privacy.ai_and_the_assistant}}</h2><p>{{t.privacy.ai_websites_process_the_content_you_enter}}</p><p>{{t.privacy.before_sending_sensitive_content_check_the_provider}}</p></section>
-<section><h2>{{t.privacy.sync_cloud_reading_and_file_transfer}}</h2><p>{{t.privacy.when_you_configure_and_enable_webdav_relevant}}</p><p>{{t.privacy.nearby_transfer_exchanges_device_identification_information_for}}</p></section>
-<section><h2>{{t.privacy.updates_network_resources_and_the_website}}</h2><p>{{t.privacy.update_checks_and_installer_downloads_contact_release}}</p><p>{{t.privacy.website_fonts_styles_and_icons_are_loaded}}</p></section>
-<section><h2>{{t.privacy.device_permissions_and_third_party_code}}</h2><p>{{t.privacy.android_may_request_camera_access_for_scanning}}</p><p>{{t.privacy.windows_uses_webview2_and_android_uses_system}}</p></section>
-<section><h2>{{t.privacy.retention_deletion_and_security}}</h2><p>{{t.privacy.you_can_clear_browsing_data_through_app}}</p><p>{{t.privacy.protect_your_device_accounts_and_keys_prefer}}</p></section>
-<section><h2>{{t.privacy.children_policy_updates_and_contact}}</h2><p>{{t.privacy.minors_should_use_the_internet_ai_and}}</p><p>{{t.privacy.we_will_update_this_page_and_its}}</p></section></article></main>
-<footer><nav aria-label="{{t.privacy.footer}}"><a href="terms{{suffix}}.html">{{t.privacy.terms_of_use}}</a><a href="https://dydlab.com/">{{t.privacy.dyd_lab}}</a><a href="https://github.com/DYD-Tech/superlight-browser/issues">{{t.privacy.project_feedback_public}}</a></nav><p>{{t.privacy.2026_dyd_lab}}</p></footer></body></html>
+<html lang="{{htmlLang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8ff">
+  <title>{{t.privacy.privacy_policy_superlight_browser}}</title>
+  <link rel="canonical" href="{{canonical}}">
+  <link rel="alternate" hreflang="zh-CN" href="{{alternateZh}}">
+  <link rel="alternate" hreflang="en" href="{{alternateEn}}">
+  <link rel="icon" href="assets/brand-logo.png" type="image/png">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/language.css">
+  <link rel="stylesheet" href="assets/site-header.css">
+  <link rel="stylesheet" href="assets/site-footer.css">
+  <link rel="stylesheet" href="assets/legal.css">
+  <script src="assets/language.js"></script>
+  <script src="assets/site-header.js" defer></script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased min-h-screen">
+  {{> site-header}}
+  <main class="legal-page">
+    <h1>{{t.privacy.privacy_policy}}</h1><p class="date">{{t.privacy.updated_november_19_2026}}</p><article><section><h2>{{t.privacy.scope_and_developer}}</h2><p>{{t.privacy.this_policy_describes_how_superlight_browser_and}}</p></section>
+    <section><h2>{{t.privacy.browsing_and_local_data}}</h2><p>{{t.privacy.the_app_stores_settings_bookmarks_history_website}}</p><p>{{t.privacy.private_browsing_does_not_make_you_anonymous}}</p></section>
+    <section><h2>{{t.privacy.ai_and_the_assistant}}</h2><p>{{t.privacy.ai_websites_process_the_content_you_enter}}</p><p>{{t.privacy.before_sending_sensitive_content_check_the_provider}}</p></section>
+    <section><h2>{{t.privacy.sync_cloud_reading_and_file_transfer}}</h2><p>{{t.privacy.when_you_configure_and_enable_webdav_relevant}}</p><p>{{t.privacy.nearby_transfer_exchanges_device_identification_information_for}}</p></section>
+    <section><h2>{{t.privacy.updates_network_resources_and_the_website}}</h2><p>{{t.privacy.update_checks_and_installer_downloads_contact_release}}</p><p>{{t.privacy.website_fonts_styles_and_icons_are_loaded}}</p></section>
+    <section><h2>{{t.privacy.device_permissions_and_third_party_code}}</h2><p>{{t.privacy.android_may_request_camera_access_for_scanning}}</p><p>{{t.privacy.windows_uses_webview2_and_android_uses_system}}</p></section>
+    <section><h2>{{t.privacy.retention_deletion_and_security}}</h2><p>{{t.privacy.you_can_clear_browsing_data_through_app}}</p><p>{{t.privacy.protect_your_device_accounts_and_keys_prefer}}</p></section>
+    <section><h2>{{t.privacy.children_policy_updates_and_contact}}</h2><p>{{t.privacy.minors_should_use_the_internet_ai_and}}</p><p>{{t.privacy.we_will_update_this_page_and_its}}</p></section></article>
+    <p class="legal-page__feedback"><a href="https://github.com/DYD-Tech/superlight-browser/issues">{{t.privacy.project_feedback_public}}</a></p>
+  </main>
+  {{> site-footer}}
+</body>
+</html>

@@ -1,13 +1,37 @@
 <!doctype html>
-<html lang="{{htmlLang}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{t.terms.terms_of_use_superlight_browser}}</title><link rel="icon" href="assets/brand-logo.png"><link rel="stylesheet" href="assets/fonts/fonts.css"><link rel="stylesheet" href="assets/legal.css"><link rel="stylesheet" href="assets/language.css"><script src="assets/language.js"></script></head>
-<body><header><div><a href="index{{suffix}}.html"><img src="assets/brand-logo.png" alt=""><strong>{{t.terms.superlight_browser}}</strong></a><a href="index{{suffix}}.html">{{t.terms.back_to_home}}</a>{{> language-picker}}</div></header>
-<main><h1>{{t.terms.terms_of_use}}</h1><p class="date">{{t.terms.updated_november_19_2026}}</p><article><section><h2>{{t.terms.scope}}</h2><p>{{t.terms.these_terms_apply_to_superlight_browser_and}}</p></section>
-<section><h2>{{t.terms.using_the_software}}</h2><p>{{t.terms.get_the_software_from_the_official_website}}</p><p>{{t.terms.you_retain_rights_to_notes_files_and}}</p></section>
-<section><h2>{{t.terms.third_party_services_and_costs}}</h2><p>{{t.terms.websites_search_engines_model_providers_webdav_storage}}</p></section>
-<section><h2>{{t.terms.ai_and_automation}}</h2><p>{{t.terms.ai_output_may_be_incorrect_incomplete_or}}</p><p>{{t.terms.the_assistant_and_user_scripts_may_read}}</p></section>
-<section><h2>{{t.terms.data_and_device_security}}</h2><p>{{t.terms.you_are_responsible_for_managing_your_device}}</p></section>
-<section><h2>{{t.terms.software_rights_and_open_source_components}}</h2><p>{{t.terms.the_superlight_name_icons_interface_and_website}}</p></section>
-<section><h2>{{t.terms.updates_and_availability}}</h2><p>{{t.terms.we_continue_to_improve_the_software_and}}</p></section>
-<section><h2>{{t.terms.liability_and_statutory_rights}}</h2><p>{{t.terms.to_the_extent_permitted_by_applicable_law}}</p></section>
-<section><h2>{{t.terms.changes_stopping_use_and_contact}}</h2><p>{{t.terms.changes_to_these_terms_will_be_dated}}</p><p>{{t.terms.contact_us_through_the_dyd_lab_website}}</p></section></article></main>
-<footer><nav aria-label="{{t.terms.footer}}"><a href="privacy{{suffix}}.html">{{t.terms.privacy_policy}}</a><a href="https://dydlab.com/">{{t.terms.dyd_lab}}</a><a href="https://github.com/DYD-Tech/superlight-browser/issues">{{t.terms.project_feedback_public}}</a></nav><p>{{t.terms.2026_dyd_lab}}</p></footer></body></html>
+<html lang="{{htmlLang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf8ff">
+  <title>{{t.terms.terms_of_use_superlight_browser}}</title>
+  <link rel="canonical" href="{{canonical}}">
+  <link rel="alternate" hreflang="zh-CN" href="{{alternateZh}}">
+  <link rel="alternate" hreflang="en" href="{{alternateEn}}">
+  <link rel="icon" href="assets/brand-logo.png" type="image/png">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/language.css">
+  <link rel="stylesheet" href="assets/site-header.css">
+  <link rel="stylesheet" href="assets/site-footer.css">
+  <link rel="stylesheet" href="assets/legal.css">
+  <script src="assets/language.js"></script>
+  <script src="assets/site-header.js" defer></script>
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased min-h-screen">
+  {{> site-header}}
+  <main class="legal-page">
+    <h1>{{t.terms.terms_of_use}}</h1><p class="date">{{t.terms.updated_november_19_2026}}</p><article><section><h2>{{t.terms.scope}}</h2><p>{{t.terms.these_terms_apply_to_superlight_browser_and}}</p></section>
+    <section><h2>{{t.terms.using_the_software}}</h2><p>{{t.terms.get_the_software_from_the_official_website}}</p><p>{{t.terms.you_retain_rights_to_notes_files_and}}</p></section>
+    <section><h2>{{t.terms.third_party_services_and_costs}}</h2><p>{{t.terms.websites_search_engines_model_providers_webdav_storage}}</p></section>
+    <section><h2>{{t.terms.ai_and_automation}}</h2><p>{{t.terms.ai_output_may_be_incorrect_incomplete_or}}</p><p>{{t.terms.the_assistant_and_user_scripts_may_read}}</p></section>
+    <section><h2>{{t.terms.data_and_device_security}}</h2><p>{{t.terms.you_are_responsible_for_managing_your_device}}</p></section>
+    <section><h2>{{t.terms.software_rights_and_open_source_components}}</h2><p>{{t.terms.the_superlight_name_icons_interface_and_website}}</p></section>
+    <section><h2>{{t.terms.updates_and_availability}}</h2><p>{{t.terms.we_continue_to_improve_the_software_and}}</p></section>
+    <section><h2>{{t.terms.liability_and_statutory_rights}}</h2><p>{{t.terms.to_the_extent_permitted_by_applicable_law}}</p></section>
+    <section><h2>{{t.terms.changes_stopping_use_and_contact}}</h2><p>{{t.terms.changes_to_these_terms_will_be_dated}}</p><p>{{t.terms.contact_us_through_the_dyd_lab_website}}</p></section></article>
+    <p class="legal-page__feedback"><a href="https://github.com/DYD-Tech/superlight-browser/issues">{{t.terms.project_feedback_public}}</a></p>
+  </main>
+  {{> site-footer}}
+</body>
+</html>

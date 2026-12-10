@@ -6,14 +6,15 @@
   <title>{{t.download.title}} · Superlight</title>
   <meta name="description" content="{{t.download.description}}">
   <meta name="theme-color" content="#faf8ff">
-  <link rel="canonical" href="https://browser.dydlab.com/download{{suffix}}.html">
-  <link rel="alternate" hreflang="zh-CN" href="https://browser.dydlab.com/download.html">
-  <link rel="alternate" hreflang="en" href="https://browser.dydlab.com/download.en.html">
+  <link rel="canonical" href="{{canonical}}">
+  <link rel="alternate" hreflang="zh-CN" href="{{alternateZh}}">
+  <link rel="alternate" hreflang="en" href="{{alternateEn}}">
   <link rel="icon" href="assets/brand-logo.png" type="image/png">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/language.css">
   <link rel="stylesheet" href="assets/site-header.css">
+  <link rel="stylesheet" href="assets/site-footer.css">
   <link rel="stylesheet" href="assets/site-hero.css">
   <link rel="stylesheet" href="assets/download.css">
   <script src="assets/language.js"></script>
@@ -58,8 +59,6 @@
       <a class="download-details text-blue-600 hover:text-blue-700 text-sm font-medium" href="extension{{suffix}}.html">{{t.download.extension_details}} <span aria-hidden="true">→</span></a>
     </section>
   </main>
-  <footer class="bg-white border-t border-slate-200 text-xs font-medium text-slate-600">
-    <div class="download-wrap download-footer"><a href="index{{suffix}}.html">{{t.extension.home}}</a><a href="https://dydlab.com/">{{t.extension.developer}}</a></div>
-  </footer>
+  {{> site-footer}}
 </body>
 </html>

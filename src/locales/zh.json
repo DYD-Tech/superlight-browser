@@ -193,5 +193,19 @@
   "download.windows_requirements": "Windows 10 / 11（64 位）。Windows 11 自带 WebView2 Runtime，多数 Windows 10 设备也已预装。",
   "download.android_requirements": "支持 Android 8.0 及以上版本。",
   "download.extension_details": "查看扩展用法",
-  "download.visit": "前往下载页"
+  "download.visit": "前往下载页",
+  "footer.websites": "网站",
+  "footer.apps": "应用",
+  "footer.games": "游戏",
+  "footer.development": "开发",
+  "footer.prism": "Prism 棱镜导航",
+  "footer.tingxiang": "听香水榭",
+  "footer.visa_photo_editor": "美签照片编辑器",
+  "footer.browser": "极轻浏览器",
+  "footer.note": "极轻笔记",
+  "footer.video_touch_controls": "极轻视频触控手势",
+  "footer.nes": "NES 游戏模拟器",
+  "not_found.title": "页面不存在",
+  "not_found.description": "链接可能有误，或页面已被移动。",
+  "not_found.home": "返回首页"
 }

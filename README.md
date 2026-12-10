@@ -60,6 +60,10 @@ GitHub Pages 的 Build and deployment / Source 选择 **GitHub Actions**。工�
 
 Cloudflare Pages 连接 Git 仓库时，构建命令使用 `npm run build`，输出目录使用 `web`；直接上传时上传本地完整构建后的 `web/` 内容。生成的页面未提交到 Git，不能跳过 Git 集成部署的构建步骤。
 
+## 搜索引擎站点地图
+
+`npm run build` 会按中英文发布页面生成 `web/sitemap.xml`，网址与 HTML 的 canonical 和 hreflang 保持一致。404 页面使用 `noindex`。部署后，在 Search Console 的 `browser.dydlab.com` 资源下提交 `https://browser.dydlab.com/sitemap.xml`。同域的 `robots.txt` 也会声明这个地址。
+
 首页的 Windows 与 Android 预览源稿分别在 `preview-sources/desktop-home-preview/` 和 `preview-sources/mobile-home-preview/`。修改源稿后，运行 `npm run export:hero`，用本机 Chrome 生成中英文四张 WebP，再运行 `npm run build` 预览。需要指定其他 Chromium 浏览器时，设置 `HERO_PREVIEW_BROWSER` 为可执行文件路径。生成文件在 `web/assets/hero-previews/`，随源稿一起提交。
 
 特性区的设备画面沿用同步到 `preview-sources/feature-previews/` 的 UI Lab 场景。更新源场景并同步后，运行 `npm run export:features` 生成 `web/assets/feature-images/` 下的中英文 WebP。手机以 360 × 720 的视口渲染。连线、步骤和操作说明由展廊模板与样式维护。

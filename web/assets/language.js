@@ -6,11 +6,8 @@
   const english = file.endsWith(".en.html");
   let preference = url.searchParams.get("lang");
   try { if (preference === "zh" || preference === "en") localStorage.setItem("superlight-site-language", preference); else preference = localStorage.getItem("superlight-site-language"); } catch {}
-  const preferred = preference === "zh" || preference === "en"
-    ? preference
-    : ((navigator.languages?.[0] || navigator.language || "en").toLowerCase().startsWith("zh") ? "zh" : "en");
-  // Explicit English URLs can be shared; automatically select on the default entry.
-  if (!english && preferred === "en") {
+  // Only redirect when the visitor has explicitly selected English.
+  if (!document.documentElement.hasAttribute("data-not-found") && !english && preference === "en") {
     url.pathname = url.pathname.replace(/[^/]*$/, file.replace(".html", ".en.html"));
     location.replace(url.href);
     return;
